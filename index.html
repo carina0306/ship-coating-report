@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3045"><meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="涂装研报">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="涂装研报">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<title>船舶涂装研报3.2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007776'/%3E%3Cpath d='M3 15l13-5 13 5-5 8-8-3-8 3zM10 10V6h12v4' fill='%23fff'/%3E%3C/svg%3E">
+<style>:root{--bg:#f3f6f8;--ink:#112f40;--muted:#637989;--line:#dfe7ec;--teal:#007873;--pale:#e4f4f1;--rail:225px;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:weight}
+*{box-sizing:border-box;min-width:0}body,h1,h2,h3,h4,p{margin:0}body:has(dialog[open]){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:none;background:transparent;padding:0;cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:var(--teal);text-decoration:none;display:inline-flex;gap:6px;align-items:center}a:hover{text-decoration:underline}
+svg{flex-shrink:0;vertical-align:middle}strong,b,h1,h2,h3,h4{font-weight:650}h1{font-size:24px;letter-spacing:.02em}h2{font-size:17px}h3{font-size:15px}p{color:var(--muted);line-height:1.75}small{font-size:12px;color:var(--muted)}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #53c7be;outline-offset:2px}
+.skip{position:absolute;top:-80px}.skip:focus{top:0;z-index:12;padding:12px;background:white}#printing,#mobile,.mobileBrand,.pocket{display:none!important}
+#side{position:fixed;left:0;top:0;height:100dvh;width:var(--rail);z-index:5;background:white;display:flex;flex-direction:column;border-right:1px solid var(--line);padding:0 16px;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:750;white-space:nowrap;padding:27px 6px 25px;letter-spacing:.02em}
+.brand i{width:40px;height:40px;background:#0b4050;color:#86eadb;display:grid;place-items:center;border-radius:12px}.brand small{display:block;font-size:9px;letter-spacing:1.8px;color:#637f8e;line-height:1.6}
+.navtitle{font-size:12px;letter-spacing:1.3px;color:#83939f;padding:22px 14px 10px}#side nav+ .navtitle{margin-top:16px;border-top:1px solid #e6ecee}
+#side nav button,#side .below>button:not(.btn){display:flex;align-items:center;padding:13px 15px;gap:13px;color:#526a7a;width:100%;border-radius:8px;font-size:14.5px;margin-bottom:5px}
+#side nav button:hover,.bare:hover,#side .below>button:hover{background:var(--bg);color:var(--teal)}
+#side nav button.active{background:var(--pale);color:var(--teal);font-weight:650}#side nav small{margin-left:auto;min-width:22px;border-radius:7px;background:#eef3f5;color:#587182}
+.below{margin-top:auto;padding:40px 5px 16px}#side .below>button:not(.btn){margin-top:13px;font-size:13px;padding:10px 7px}.below span{margin-left:auto;color:var(--muted);font-size:12px}
+#frame{margin-left:var(--rail)}#top,.actions,.where,.syncstatus,.btn,.bare,.super,.tabbar,.chip,.meta,.meta em,.marks,.center,.filters,.selectors,.pager,.company,.section,.dt,.df{display:flex;align-items:center}
+#top{height:68px;padding:0 36px;background:white;border-bottom:1px solid var(--line);justify-content:space-between;gap:14px}
+.where{gap:12px;color:#8395a0;font-size:13px}.where b{color:var(--ink);font-size:14px}
+.actions{gap:10px;flex-wrap:wrap}.syncstatus{font-size:12px;color:#567180;gap:8px;margin-right:10px}.syncstatus:hover{color:var(--teal)}.syncstatus span{padding-left:4px;color:#718594;font-variant-numeric:tabular-nums}.dot{height:7px;width:7px;background:#119284;border-radius:50%}.warn{background:#da932c}
+.btn{justify-content:center;display:inline-flex;gap:7px;padding:9px 14px;font-size:13px;line-height:1.5;font-weight:550;border-radius:8px;min-height:37px;transition:background .15s;white-space:nowrap}
+.btn:hover{text-decoration:none}.primary{background:var(--teal);color:#fff}.primary:hover{background:#00635f}.outline{border:1px solid #cedce1;color:#395768;background:#fff}.outline:hover{background:#f3faf9;color:var(--teal);border-color:#94bdb9}.wide{width:100%}.bare{color:#8195a1;width:34px;height:34px;justify-content:center;border-radius:7px;flex-shrink:0}.link{padding:0;color:var(--teal);font-weight:500;min-height:30px;gap:4px}.link:hover{color:#005856;text-decoration:underline}.link svg{order:1;width:15px}.busy svg{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+main{max-width:1400px;padding:26px 36px 50px;margin:auto;outline:none!important}main>*+*,.col>*+*{margin-top:20px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(106deg,#092f43 15%,#0b3b50 68%,#0b4658);border-radius:15px;padding:24px 32px 26px;color:white}
+.drawing{position:absolute;top:0;bottom:0;right:0;width:56%;display:flex;justify-content:flex-end;align-items:center;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 23%)}.drawing svg{width:100%;height:100%}
+.super{font-size:12px;gap:7px;letter-spacing:.5px;color:#a5d3d9}.hero h1{font-size:29px;margin:8px 0 19px;letter-spacing:1px}
+.numbers{display:flex;align-items:center;gap:0}.numbers button{padding:0 24px;text-align:left;color:#acd0d5;font-size:12px;line-height:1.25;border-right:1px solid #ffffff29}.numbers button:first-child{padding-left:0}.numbers button:last-child{border:0}.numbers button:hover{color:white}.numbers strong{display:block;font-size:26px;font-weight:600;font-family:Arial,sans-serif;color:white;margin-bottom:4px;line-height:1.1}
+.grid,.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(262px,28%);align-items:start;gap:22px;margin-top:22px}
+.panel,.search{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 2px 3px #17364103}
+.search{display:flex;align-items:center;padding:0 18px;gap:11px;color:#748d99;height:50px;border-color:#d7e2e8;border-radius:10px}.search:focus-within{border-color:#57a89f;box-shadow:0 0 0 3px #07877914}
+.search input{width:100%;border:none!important;outline:none!important;padding:11px 0;color:var(--ink);background:none}
+input::placeholder{color:#8195a1}kbd{color:#93a5ae;border-radius:5px;background:#f8fafb;padding:1px 7px;font:13px/1.45 monospace;border:1px solid var(--line)}
+.section{padding:14px 21px;min-height:61px;justify-content:space-between;gap:12px;border-bottom:1px solid #e8eef1}
+.section h2{letter-spacing:.2px;font-weight:700}.tabbar{gap:6px}.tabbar .btn,.filters .btn{font-size:13px;padding:6px 11px;color:#5a7383;min-height:32px;font-weight:450}.filters .btn{padding:7px 12px}.tabbar .on,.filters .on,.tabbar .btn:hover,.filters .btn:hover{background:var(--pale);color:var(--teal);font-weight:650}
+.card{position:relative;display:flex;align-items:flex-start;gap:14px;padding:20px 19px 20px 22px;border-bottom:1px solid #e9eff2;transition:background .2s}.card:hover{background:#fafdfe}.card:last-child{border:0}
+.sym{width:38px;height:38px;margin-top:1px;display:grid;place-items:center;border-radius:10px;color:#00847e;background:#e5f6f3;flex:none}
+.t1,.t4,.t6{background:#edf0fb;color:#636cad}.t2,.t5,.t3{background:#e9f2fc;color:#3a71ae}.t7{background:#fff2df;color:#af6c16}
+.body{flex:1}.meta,.marks{flex-wrap:wrap;gap:8px}.meta{font-size:12px;line-height:1.5;color:#698292;gap:12px}.meta .field{color:#087a73;font-weight:600}.meta span{border-left:1px solid #d8e3e6;padding-left:12px;line-height:1.1}.meta em{gap:3px;font-size:11px;font-style:normal;color:#367c83}
+.title{font-size:17px;font-weight:650;text-align:left;display:block;line-height:1.6;color:#132f42;margin:6px 0 4px;overflow-wrap:anywhere}.title:hover,.field:hover{color:#007672;text-decoration:underline;text-underline-offset:3px}
+.card p{font-size:13.5px;line-height:1.75;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.card .marks{margin-top:11px}.chip{display:inline-flex;background:#f1f5f7;color:#5a7280;font-size:11.5px;border-radius:5px;line-height:1.5;padding:3px 8px;overflow-wrap:anywhere}.chip.amber{background:#fff3df;color:#95601b}.chip.mint{background:#eaf6f1;color:#227561}
+.marked{color:var(--teal)}.marked svg{fill:#b8e4df}.card .bare{margin:-6px -6px 0 0}.center,.pager{justify-content:center;padding:12px;border-top:1px solid var(--line);gap:20px}
+.bars,.companies{padding:7px 21px 15px}.bars button,.companies button{width:100%;display:flex;align-items:center;gap:13px;font-size:13px;text-align:left;min-height:37px;color:#3b586a}.bars button:hover,.companies button:hover{color:var(--teal)}.bars span{width:58px}.bars i{height:6px;flex:1;background:#edf2f4;border-radius:4px;overflow:hidden}.bars i b{background:#35a59c;display:block;height:100%;border-radius:4px}.bars button:first-child b{background:#007f78}.bars strong{width:20px;text-align:right;font-variant-numeric:tabular-nums}
+.companies button{padding:10px 0;gap:10px}.companies i{font-style:normal;border-radius:7px;background:#edf4f7;display:grid;place-items:center;width:31px;height:31px;font-weight:650;color:#3e7483}.companies span{color:#748996;margin-left:auto;font-size:12px}
+.heading,.orghead{display:flex;justify-content:space-between;align-items:center;gap:18px}.heading p,.orghead p{font-size:13px;margin-top:5px}
+.tools,.pad,.orghead,.excerpt{padding:21px 23px}.tools>*+*{margin-top:15px}.filters,.selectors{flex-wrap:wrap;gap:8px}.selectors{gap:10px}
+input,select,textarea{max-width:100%;background:#fff;border-radius:7px;border:1px solid #d5e0e6;padding:9px 11px;color:#476072;font-size:14px}
+select{font-size:13px;min-height:39px}.selectors>*{max-width:240px;flex:1 1 auto}.tools .search{border-radius:8px;background:#f8fafb;height:45px;box-shadow:none}.columns{grid-template-columns:255px minmax(0,1fr)}
+.orgs{padding:10px}.orgs button{padding:11px 12px;display:flex;justify-content:space-between;gap:8px;width:100%;color:#4b6679;border-radius:8px}
+.orgs button.checked,.orgs button:hover{background:var(--pale);color:var(--teal)}.orgs svg{margin-left:7px;color:var(--teal);fill:#dcf2ee}.intro{margin:20px;background:#edf7f6;padding:22px;border-radius:10px}.intro p,.excerpt p,.pad p{font-size:14px;margin-top:8px}.excerpt{border-top:1px solid var(--line)}.excerpt .title{margin-top:0}.excerpt p.muted{font-size:12px}.excerpt a{font-size:13px;margin-top:12px}
+.value,.analysis{background:#eff8f6;padding:14px 18px;border-radius:8px;color:#235958}.exportbar{flex-wrap:wrap}.pad .actions{margin-top:16px;gap:12px}.info{padding-block:15px;color:var(--muted);font-size:13px}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left;white-space:nowrap}td,th{padding:12px 20px;border-top:1px solid #e7edf0}th{background:#f5f8fa;color:#4f6977;font-weight:550}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer}.wrap{white-space:normal;text-align:left;display:block;margin-top:5px}
+.empty{text-align:center;padding:55px 24px;color:#708693}.empty strong{display:block;margin:9px auto;font-size:17px;color:#456477}.empty .btn{margin-top:18px}
+dialog{padding:0;width:min(720px,95vw);max-height:90dvh;color:var(--ink);border:none;border-radius:16px;box-shadow:0 32px 80px #051f3440;overscroll-behavior:contain}
+dialog::backdrop{background:#08243180;backdrop-filter:blur(3px)}.dt,.df{position:sticky;background:#fff;padding:14px 24px;z-index:2}.dt{top:0;border-bottom:1px solid var(--line);justify-content:space-between}.df{bottom:0;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}.df a{margin-left:auto}
+.db{padding:22px 27px;overflow-wrap:anywhere}.db h2{font-size:22px;line-height:1.6;margin:12px 0 7px}.db h3{margin:18px 0 6px;color:#12394c}.db h3:first-child{margin-top:0}.db p{font-size:14px;color:#526b79;line-height:1.85}.db .marks:not(:first-child){margin:15px 0}.db form>*,.db label{display:block;width:100%;margin-bottom:14px}.db label>*{margin-top:6px;width:100%}.db form .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:0}textarea{width:100%}
+dl{display:grid;grid-template-columns:95px 1fr;padding:16px;background:#f4f7f9;border-radius:9px;font-size:13px;gap:9px;margin:19px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.analysis h3{color:var(--teal);display:flex;align-items:center;gap:6px}.analysis h4{font-size:13px;margin-top:11px}.analysis p{margin:3px 0 9px;color:#385c65}.analysis small{display:block;margin-top:8px;line-height:1.7}#flash{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#133749;color:white;padding:12px 21px;border-radius:10px;max-width:90%;width:max-content;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none}#flash.active{opacity:1}.notice{padding:12px;color:#9f6018;background:#fff3dd;border-radius:8px}
+@media(max-width:1200px){:root{--rail:200px}#side{padding:0 12px}.brand{font-size:16px;gap:8px}.brand small{letter-spacing:1.4px}.grid,.columns{gap:16px}main{padding:22px}#top{padding:0 22px}.hero{padding:22px 24px}.numbers button{padding:0 17px}.drawing{width:53%}.card{padding:18px 16px;gap:11px}.section{padding:13px 16px}.bars,.companies{padding-inline:16px}.meta{gap:8px}.sym{width:32px;height:32px}.tabbar .btn{padding-inline:8px}.grid{grid-template-columns:minmax(0,1fr) 245px}.columns{grid-template-columns:212px minmax(0,1fr)}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.secondary{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.secondary>*+*{margin-top:0}.heading{align-items:start;flex-direction:column}.hero h1{font-size:25px}.numbers button{padding:0 12px}.syncstatus span{display:none}.orghead{align-items:start;flex-direction:column}.columns{grid-template-columns:192px minmax(0,1fr)}}
+@media(max-width:820px){
+ :root{--rail:0px}#side,.where{display:none}.mobileBrand,.pocket,#mobile{display:flex!important}.mobileBrand{align-items:center;color:var(--ink);gap:7px;font-size:16px;font-weight:700}.mobileBrand svg{color:var(--teal)}
+ #top{padding:0 15px;height:58px;gap:7px}.pocket{color:var(--teal)}#top .actions{gap:5px}#top .btn{padding:7px 11px}
+ #mobile{position:fixed;z-index:10;left:0;bottom:0;right:0;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #dce5e9;background:#fff}
+ #mobile button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;width:20%;color:#6e8290}#mobile .active{color:var(--teal);font-weight:700}
+ main{padding:16px 15px calc(84px + env(safe-area-inset-bottom))}#flash{bottom:90px}.columns{grid-template-columns:1fr}.orgs{display:flex;flex-wrap:wrap;gap:6px}.orgs button{width:auto;gap:8px;padding:6px 10px;background:#f2f6f8;font-size:13px}.orghead{flex-direction:row;align-items:center}
+}
+@media(max-width:600px){
+ .syncstatus{display:none}.hero{padding:17px 18px 18px;border-radius:12px}.drawing{width:56%;height:94px;right:-13px;top:-3px;opacity:.68;mask-image:linear-gradient(90deg,transparent,#000 38%)}.drawing svg{width:110%}
+ .super{font-size:10px;letter-spacing:0;gap:5px}.super svg{width:13px}.hero h1{font-size:21px;margin:7px 0 20px;letter-spacing:.2px}.numbers{justify-content:space-between}.numbers button{padding:0;flex:1;text-align:center;font-size:11px}.numbers strong{font-size:21px}
+ main{padding-inline:12px}main>*+*,.col>*+*,.grid,.columns{margin-top:13px}.grid,.columns{gap:13px}.secondary{display:block}.search{height:44px;font-size:13px;padding:0 13px;gap:8px}.search input{font-size:13px}kbd{display:none}
+ .section{padding:12px;min-height:53px;gap:5px}.section h2{font-size:15px}.tabbar{gap:2px}.tabbar .btn{font-size:12px;padding:6px 7px;min-height:30px}.sym{display:none}.card{padding:16px 14px}.card .bare{position:absolute;right:11px;top:13px}.meta{font-size:11px;padding-right:29px;gap:6px 9px;min-height:20px}.meta span{padding-left:8px}.meta em{font-size:10px}
+ .card .title{font-size:16px;line-height:1.58;margin:7px 0 5px}.card p{font-size:13.5px}.chip{font-size:11px;padding:3px 7px}
+ .heading{gap:8px}.heading h1{font-size:21px}.heading p{font-size:12.5px}.tools,.pad,.orghead,.excerpt{padding:14px}.filters{gap:5px}.filters .btn{font-size:12px;padding:6px 9px}.selectors{display:grid;grid-template-columns:1fr 1fr;gap:7px}.selectors>*{width:100%;max-width:none}
+ .actions{gap:6px}.btn{font-size:12px;padding:7px 10px}.section .actions{gap:5px}select{font-size:12px;padding:7px}#count{font-size:13px}
+ .intro{margin:12px;padding:14px}.intro h2{font-size:17px}.orghead{flex-direction:column;align-items:start}.dt,.df{padding:10px 14px}.db{padding:15px 16px}.db h2{font-size:19px}.df{gap:6px}.df .btn{padding:8px;flex:1}.df svg{width:14px}.db p{font-size:14px}dl{grid-template-columns:77px 1fr;padding:12px}.analysis{padding:13px}.db form .pair{gap:0 8px}.db label>*{font-size:13px}td,th{padding:10px 12px}
+}
+@media(max-width:360px){.mobileBrand{font-size:14px}#top .btn{padding:7px}.tabbar .btn{padding-inline:4px;font-size:11px}.section h2{font-size:14px}.hero h1{font-size:19px}.df .btn{padding:7px 4px}.meta em{display:none}.section .actions select{max-width:108px}}
+@media print{
+ @page{size:A4;margin:18mm}
+ :root,body{background:white!important;color:#162f40}
+ body>*:not(#printing){display:none!important}#printing{display:block!important;font-size:11pt;overflow-wrap:anywhere}
+ #printing p{margin:4pt 0;color:#213d49;line-height:1.55}#printing h2{font-size:14pt;margin-top:16pt;color:#006c6a;break-after:avoid}#printing h1{font-size:21pt}
+}
+.submitSearch{color:var(--teal);flex:none;font-size:13px;font-weight:600;padding:3px 2px 3px 14px;border-left:1px solid var(--line)}
+#reviewForm h3,#reviewForm p{margin-bottom:14px}.db .actions+.analysis{margin-top:16px}
+@media print{
+ #printing .print-head{font-size:9pt;letter-spacing:.1em;color:#007873;border-bottom:2px solid #007873;padding:0 0 3mm;margin-bottom:6mm}
+ #printing section{break-inside:avoid;margin-bottom:4mm}
+ #printing section:nth-child(3){background:#f2f7f8;border-left:2px solid #16827c;padding:2mm 4mm;print-color-adjust:exact}
+ #printing section:nth-child(3) h2{margin-top:1mm}
+ #printing h2{font-size:13pt;line-height:1.5;margin-top:11pt}
+ #printing .print-meta{font-size:9.5pt;color:#577281}
+ #printing .print-url a{font-size:9pt;text-decoration:underline}
+ #printing .print-url svg{display:none}
+}
+</style><style id="original-mobile-theme">
+@media screen {
+ :root{--bg:#f2f5f4;--ink:#142f3e;--muted:#536975;--line:#d9e4e4;--teal:#086b64;--pale:#e4f2ed}
+ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+ .hero{background:linear-gradient(108deg,#102d40 8%,#13434d 72%,#1b5b58);border:1px solid #224953}
+ .super,.numbers button{color:#c2e0df}.numbers strong{font-variant-numeric:tabular-nums}
+ .panel{border-radius:15px;box-shadow:0 2px 8px #123a4607}
+ .section{background:#fcfdfc;border-color:var(--line)}.section h2{color:var(--ink)}
+ .title{letter-spacing:.01em}.meta .field{color:var(--teal)}
+ .bars i{background:#e4eeea}.bars i b{background:#5b9e8e}.bars button:first-child b{background:#157464}
+ .chip.mint{background:#e5f1e9;color:#26604d}.chip.amber{background:#fbefda;color:#795120}
+ .search:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+}
+@media screen and (max-width:820px) {
+ #top{height:auto;min-height:56px;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));background:#fff}
+ .mobileBrand{font-size:16px;min-height:44px}.mobileBrand svg{color:#145f5b}
+ main{padding:12px max(12px,env(safe-area-inset-right,0px)) calc(90px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+ .hero{border-radius:16px;padding:15px 16px}.hero h1{font-size:23px;line-height:1.4;margin:7px 0 12px}
+ .drawing{opacity:.48;width:48%;height:105px;top:0;right:0;pointer-events:none}
+ .super{font-size:11.5px;letter-spacing:.025em}.numbers button{font-size:12px;min-height:44px}.numbers strong{font-size:22px}
+ /* Keep both home columns' contents available, with the domain selector near the top. */
+ .grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"search" "topics" "feed" "companies";gap:12px;margin-top:12px}
+ .grid>.col{display:contents}.grid>.col>*{margin:0}.grid>.col>.search{grid-area:search}
+ .grid>.col:not(.secondary)>.panel{grid-area:feed}.grid>.secondary>.panel:first-child{grid-area:topics}.grid>.secondary>.panel:last-child{grid-area:companies}
+ .section{min-height:46px;padding:9px 13px;flex-wrap:wrap;gap:4px 9px}.section h2{font-size:16px}
+ .bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px 11px}
+ .bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label label" "bar count";column-gap:5px;row-gap:1px;align-content:center;min-height:46px;padding:5px 6px;background:#f0f5f2;border-radius:8px}
+ .bars button span{grid-area:label;width:auto;color:#28483e;font-size:13px;font-weight:600}
+ .bars button i{grid-area:bar;width:100%;height:3px}.bars button strong{grid-area:count;width:auto;color:#3e6d5f;font-size:11px}
+ .card{padding:14px}.card .title{font-size:18px;line-height:1.5;margin:6px 0}.card p,.excerpt p,.db p,.intro p,.pad p{font-size:16px;line-height:1.7}
+ .meta{font-size:12px;gap:4px 7px;padding-right:36px}.meta em{font-size:11px}.card .marks{gap:5px}.chip{font-size:12px}
+ .tabbar{display:flex;flex-wrap:wrap}.tabbar .btn,.filters .btn,.df .btn,.orgs button,.btn,.bare,.submitSearch,.companies button,summary{min-height:44px}
+ .bare{min-width:44px}.card .bare{right:9px;top:9px}.search input,.selectors input,.selectors select,.db form input,.db form select,.db form textarea{font-size:16px}
+ .search{min-height:46px}.selectors>*{min-height:44px}.tabbar .btn,.filters .btn{font-size:13px}
+ #mobile{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#fff;border-color:var(--line);padding:3px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+ #mobile button{min-height:50px;width:100%;border-radius:9px;justify-content:center;font-size:12px;gap:3px}#mobile .active{background:#eaf4ef;color:#065e53}
+ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:90vh;max-height:90dvh;border-radius:18px 18px 0 0}
+ .df{flex-wrap:wrap;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.db .dtit{font-size:21px}.db dl{grid-template-columns:minmax(0,5.5em) minmax(0,1fr)}
+}
+@media screen and (max-width:360px){
+ main{padding-inline:8px}.bars{gap:4px;padding-inline:7px}.bars button{padding-inline:4px}
+ .selectors,.db form .pair{grid-template-columns:minmax(0,1fr)}.section .actions{flex-wrap:wrap}.tabbar .btn{padding-inline:6px}
+}
+</style>
+<style id="auto-cross">
+.watchline{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:left;border-radius:9px;color:#42665f;font-size:13px;min-height:40px;background:#e5eeeb;padding:8px 14px;margin-top:12px}
+.watchline span:last-child{display:flex;align-items:center;flex:none;font-weight:600;color:var(--teal)}.watchline span:first-child::before{content:"";display:inline-block;background:#2b8a7c;width:7px;height:7px;border-radius:50%;margin:0 8px 2px 0}
+.watchline.alert span:first-child::before{background:#b87a24}.watchline.alert{background:#fff3df;color:#785325}
+.watchline+.grid{margin-top:12px}.crossNote{padding:13px 18px;background:#edf5f3;border-bottom:1px solid var(--line);font-size:13px;color:#36625c;line-height:1.75}.crossNote .btn{padding-inline:0}
+.crossbadge{display:inline-block;color:#185a77;background:#e8f1f7;border-radius:5px;font-size:12px;padding:3px 8px}
+.autoLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}.warnline{color:#965518}.card .field{white-space:normal}
+.autoLine h2{font-size:16px}.syncstatus{font-variant-numeric:tabular-nums}.detailOrigin{margin-top:14px}.stepHint{font-size:13px;margin-top:12px;color:var(--muted)}
+.tabbar .btn.on{font-weight:650}.tabbar .btn[data-v=cross]:not(.on){color:#006a62}
+@media(max-width:820px){.watchline{min-height:40px;margin:9px 0 0;padding:7px 10px;font-size:12px}.watchline+.grid{margin-top:9px}.watchline span:first-child::before{margin-right:6px}.grid>.col:not(.secondary)>.panel>.section{display:block}.grid .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:5px}.grid .tabbar .btn{padding:4px 2px;font-size:13px;min-height:39px}.grid .tabbar .btn.on{box-shadow:inset 0 0 0 1px #82bfb1}.grid .cards .crossNote{font-size:14px}.grid .tabbar .btn[data-v=cross]{font-weight:650}.crossNote{padding:12px 14px}.crossNote .btn{min-height:36px}.grid .sym{display:none}.sources-tools .actions{flex-wrap:wrap}.mobileBrand{white-space:nowrap}}
+@media(max-width:380px){.watchline{font-size:11px}.grid .tabbar .btn{font-size:12px}#top .btn{padding-inline:6px}}
+</style><style>
+.new32{display:flex;align-items:center;width:100%;text-align:left;background:white;color:#305963;font-size:13px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);margin:7px 0 0}
+.new32 b{color:var(--teal);font-size:13px}.new32 span{margin-left:auto;display:flex;align-items:center;color:var(--teal);font-weight:600}
+.new32+.grid{margin-top:10px}.watchline span:first-child{line-height:1.6}.panel.pad p{overflow-wrap:anywhere}
+@media(max-width:410px){.new32{font-size:12px;padding:9px 10px}.new32 b{font-size:12px}.watchline{font-size:12px}}
+</style></head>
+<body><a class="skip" href="#main">跳到正文</a>
+<aside id="side"></aside>
+<div id="frame"><header id="top"></header><main id="main" tabindex="-1"></main></div>
+<nav id="mobile"></nav>
+<dialog id="dlg" aria-labelledby="dtitle"></dialog><div id="flash" role="status"></div>
+<div id="printing"></div>
+<template id="ship">
+<svg viewBox="0 0 580 210" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="coord" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#68cccf" stroke-opacity=".18" stroke-width=".75"/></pattern>
+<pattern id="rib" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M1 0V8" stroke="#9adce1" stroke-opacity=".45" stroke-width=".8"/></pattern>
+<pattern id="deck" width="39" height="19" patternUnits="userSpaceOnUse"><path d="M1 1H38V18H1Z" fill="#0d5265" stroke="#8ed1d6" stroke-width=".8"/><path d="M4 1H35V18H4Z" fill="url(#rib)"/></pattern>
+<linearGradient id="steel" x2=".16" y2="1"><stop stop-color="#2d7382"/><stop offset="1" stop-color="#0d394e"/></linearGradient>
+<linearGradient id="hull" x1="0" y1=".4" x2=".95" y2=".2"><stop stop-color="#2e7785"/><stop offset=".87" stop-color="#21687a"/><stop offset="1" stop-color="#468c99"/></linearGradient>
+</defs>
+<path fill="url(#coord)" d="M0 0H580V210H0z"/>
+<g stroke="#78cccc" opacity=".48" stroke-width=".8"><circle cx="400" cy="109" r="88" stroke-dasharray="3 5"/><circle cx="400" cy="109" r="76"/><path d="M400 0V210M260 109H580M43 87H559M43 164H559" stroke-dasharray="6 5"/><path d="M66 46V183M512 55V187M66 180H512M60 185l12-10m434 10 12-10M42 154h502"/></g>
+<g stroke="#a1dbe0" stroke-width="1" stroke-linejoin="round">
+<path d="M87 117v-12h30V81h21V61h24v55M108 80h63v7h-63zM127 68V49H160v17M123 49h44v-5h-44zM139 44V19m-9 13h20m-18 4h15M162 101V69h13v36M115 71h-10V47m-4 11h13" fill="url(#steel)"/>
+<path d="M120 113V68h-6V57h51v11h-5v45M111 57h57v-4h-57z" fill="#276278"/><path d="M116 61h46m-45 4h43M122 72h37m-36 8h35m-36 9h36m-36 9h36" stroke-width="2.5" stroke-dasharray="4 3"/>
+<path d="M77 110V91h33v19m-22 0V62m-8 10h17M60 112h117m155 0V65m-5 15h11m125 28V58m-8 7h14m-8 7h6" />
+<path fill="url(#deck)" d="M175 113V76h19V57h77v19h40v37M319 113V76h33V57h38v19h39v37M39 114V95h37v19z"/>
+<path d="M175 76h136M320 76h109M62 105H37l-5 8h35m364-4h18l15-10h17" />
+<path d="M47 113H404Q439 113 458 98L473 85H535Q517 97 510 122L501 150Q497 161 473 162H109L95 151 82 137H59Z" fill="url(#hull)" stroke-width="1.5"/>
+<path d="M60 132H398Q493 132 520 103M77 135H397Q482 135 505 127M111 159V135m14 24v-24m28 24v-24m55 24v-24m55 24v-24m55 24v-24m55 24v-24m55 24v-24m44 24 10-27" opacity=".52"/>
+<path d="M91 146H410Q486 146 505 136L501 150Q497 161 473 162H109Z" fill="#16a99c" fill-opacity=".49" stroke="#81ece1"/>
+<path d="M47 117H405Q445 117 465 97L475 89H529M82 125h82" stroke-width="1.3"/>
+<path d="M184 124h220M485 93h30" stroke-width="3" stroke-dasharray="3 5"/>
+<circle cx="492" cy="109" r="3"/><path d="M492 112v8m-3-4 3 4 3-4M31 164H551m-505 4h60m44 1h133m11 4h86m60-4h92" stroke-width=".9"/>
+</g>
+<g stroke="#6de1d2" stroke-width=".9"><path d="M444 145l48-105h64M275 94l41-63h51M202 151l29 43h61"/><circle cx="444" cy="145" r="3.4" fill="#66eedb"/><circle cx="275" cy="94" r="3" fill="#66eedb"/><circle cx="202" cy="151" r="3" fill="#66eedb"/></g>
+<g font-family="monospace" letter-spacing="1" fill="#a0e8df" font-size="9"><text x="493" y="34">HULL</text><text x="318" y="25">DECK</text><text x="242" y="190">COATING</text></g></svg>
+</template>
+<script id="data" type="application/json">{"schemaVersion":1,"updatedAt":"2026-12-15T18:08:53+08:00","records":[{"verification":"题录线索 · 2026-12-14","addedAt":"2026-12-13","id":"waterborne-zinc","title":"水性丙烯酸锌自抛光防污涂层","originalTitle":"Ecofriendly solutions for marine fouling: Synthesis and performance evaluation of waterborne zinc acrylate self-polishing coatings","authors":"Ketian Gao 等","institution":"完整机构待核实","date":"2026-01","firstOnline":"未核实","type":"同行评审研究","region":"未核实","language":"英文","category":"材料与工艺","tags":["低 VOC","水性涂料","防污","商船海试"],"doi":"10.1016/j.porgcoat.2025.109754","patent":"","url":"https://www.sciencedirect.com/science/article/pii/S0300944025007039","summary":"以水性锌丙烯酸自抛光乳液开发低 VOC 防污涂层，并提出无溶剂制备方法。","evidence":"此前整理的摘要报告静态防污约 180 天、动态约 320 天、附着强度约 4.8 MPa，并称有 12 个月商船海试。数值和试验条件待对照原文复核。","maturity":"实验室测试与商船海试（据论文摘要）；尚不据此认定已规模应用。","relevance":"可用于研究低 VOC 船体防污涂层及与机器人喷涂工艺的适配。","limitation":"本版未获取全文；适用航速、海域、施工窗口及首次在线日期未核实。","period":"current","source":"Crossref","grade":"题录线索","stage":"海试待核","fields":["涂装材料","船舶部位"],"analysis":["低 VOC 防污体系能否兼顾附着和动态防污？","水性配方值得跟踪，海试时长不能直接折算成坞修周期。","先查船速、航线、静置期与对照涂层，再考虑同区域挂板对比。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"verification":"题录线索 · 2026-12-14","addedAt":"2026-12-13","id":"outer-panel-robot","title":"复杂曲面船舶外板喷涂机器人","originalTitle":"Design and performance assessment of ship outer panel spraying robot","authors":"Shuaijie Huang、Zhiqiang Liu、Haitao Yuan","institution":"未核实","date":"2026-07","firstOnline":"未核实","type":"同行评审研究","region":"未核实","language":"英文","category":"机器人与自动化","tags":["外板喷涂","曲面适应","膜厚控制"],"doi":"10.1016/j.cirpj.2026.03.002","patent":"","url":"https://www.sciencedirect.com/science/article/abs/pii/S1755581726000362","summary":"通过姿态调整、横向往复及升降机构适应复杂船体外板曲面，并开展喷涂参数实验。","evidence":"此前摘要记录的优化组合：喷距 250 mm、速度 0.3 m/s、压力 0.5 MPa；适用条件待全文复核。","maturity":"样机和工艺实验；长期船厂部署未核实。","relevance":"直接面向船体外板自动喷涂与膜厚一致性。","limitation":"仅有此前整理的公开摘要；作者及完整评价条件未核实。","period":"current","source":"Crossref","grade":"题录线索","stage":"样机试验","fields":["智能装备","涂装工艺","质量检测"],"analysis":["曲面改变喷距与角度，导致局部膜厚不均。","机构与工艺参数协同设计值得参考，原摘要的单组参数适用范围有限。","按曲率分组，检查膜厚分布、边缘过喷和重复定位误差。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"verification":"原文已核 · 2026-12-14","addedAt":"2026-12-13","id":"hull-trajectory","title":"大尺度船体喷涂轨迹规划","originalTitle":"Robotic Trajectory Planning for Spray Painting of Large-Scale Ship Hulls","authors":"Jiajian He、Yingjuan Zhou、Xiaogang Yuan、Yizhuo Jia、Bo Zhou","institution":"东南大学；江苏自动化研究所","date":"2026-11-24","firstOnline":"2026-11-24","type":"同行评审研究","region":"中国","language":"英文","category":"机器人与自动化","tags":["路径规划","船体网格","离线编程"],"doi":"10.3390/jmse14232234","patent":"","url":"https://www.mdpi.com/2077-1312/14/23/2234","summary":"利用半边数据结构及拓扑重建处理大型船体网格，为喷涂机器人生成轨迹。","evidence":"约 1,200 万面元的船体模型重建约 58 秒。仿真覆盖率 100% 指采样点超过 30 μm，另按 40–60 μm 评估目标膜厚。","maturity":"仿真与实体轨迹验证，实船涂装效果待验。","relevance":"支撑大型曲面船体喷涂的离线编程。","limitation":"第 4.2.4 节为仿真评价，第 4.3 节为实体运动测试。整船喷涂合格率尚未实测。","period":"current","source":"JMSE","grade":"原文已核","stage":"样机试验","fields":["智能装备","涂装工艺","质量检测"],"analysis":["大曲率表面需要快速规划且避免漏喷。","实机已检查运动可达性。仿真覆盖率和实船验收合格率口径不同。","先在代表性曲板对比实测干膜厚度分布，再评估返工面积。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"verification":"摘要已核 · 2026-12-14","addedAt":"2026-12-13","id":"paint-vision","title":"除漆机器人实时目标检测","originalTitle":"基于轻量化与注意力机制的船舶除漆机器人实时目标检测","authors":"袁小芳、李潘、孙荣武等","institution":"湖南大学等（完整机构待核实）","date":"2026-01-25","firstOnline":"2025-04-07","type":"同行评审研究","region":"中国","language":"中文","category":"机器人与自动化","tags":["机器视觉","边缘推理","除漆"],"doi":"10.13471/j.cnki.acta.snus.ZR20240344","patent":"","url":"https://zsdz.publish.founderss.cn/en/article/doi/10.13471/j.cnki.acta.snus.ZR20240344/","summary":"将轻量化模块与注意力机制引入 YOLOv5，面向船舶除漆机器人的实时检测需求。","evidence":"论文摘要给出实验数据集平均检测精度 84.1%，边缘设备推理速度 26.6 帧/秒。","maturity":"实验数据集验证；船厂粉尘、遮挡与光照变化条件下的表现未核实。","relevance":"可为除漆机器人提供作业目标识别。","limitation":"首次在线为 2025 年，单列为高相关资料，不计作近 12 个月首次发布的新资料。","period":"background","source":"中山大学学报","grade":"摘要已核","stage":"实验室","fields":["表面处理","智能装备","质量检测"],"analysis":["边缘设备实时识别受到算力、遮挡和光照影响。","该研究有明确实验指标，值得进入现场验证候选清单。","按粉尘、反光、水雾分组，补测漏检率和端到端延迟。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"verification":"待复核 · 2026-12-14","addedAt":"2026-12-13","id":"waterjet-recovery","title":"高压水回收式外板爬壁除锈机器人","originalTitle":"高压水回收式船体外板爬壁除锈机器人设计及分析","authors":"孙德平、刘奕彤、孙立新、孙凌宇","institution":"江南造船；河北工业大学","date":"2025 年第 11 期（具体日期未核实）","firstOnline":"未核实","type":"同行评审研究","region":"中国","language":"中文","category":"机器人与自动化","tags":["爬壁","高压水除锈","真空回收","磁吸附"],"doi":"","patent":"","url":"https://cnki.istiz.org.cn/kcms/detail/detail.aspx?dbcode=CJFD&dbname=CJFD2025&filename=JMDB202511021","summary":"将高压水除锈、真空回收及永磁吸附集成于船体外板爬壁机器人。","evidence":"此前摘要称 Halbach 磁阵使驱动轮吸附力提升 58%，有实船外板测试；比较基准待复核。","maturity":"仿真与实船测试（据摘要）；持续效率和可靠性未核实。","relevance":"对应涂装前表面预处理及废水回收。","limitation":"发表日期精度不足，作为高相关资料收录，不计入窗口新增。","period":"background","source":"期刊原链接","grade":"待复核","stage":"实船待核","fields":["表面处理","智能装备","环保法规"],"analysis":["除锈设备需兼顾爬行稳定和废水回收。","吸附力是局部性能，无法单独证明整机产能。","先获取论文并核实对照组，再查回收率、表面质量和单位时间作业面积。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"verification":"原文已核 · 2026-12-14","addedAt":"2026-12-13","id":"imo-biofouling","title":"IMO 生物污损管理与水下清洗指引","originalTitle":"Biofouling / Guidance on in-water cleaning of ships’ biofouling","authors":"国际海事组织（IMO）","institution":"IMO","date":"2025-04（相关会议；网页更新日期未核实）","firstOnline":"未核实","type":"国际组织资料","region":"国际","language":"英文","category":"标准与产业","tags":["生物污损","水下清洗","涂层兼容性","法规"],"doi":"","patent":"","documentNumber":"MEPC.1/Circ.918","url":"https://www.imo.org/en/ourwork/environment/pages/biofouling.aspx","summary":"介绍生物污损管理、船舶水下清洗指引，以及约束性框架的制定工作。","evidence":"MEPC 83 于 2025 年 4 月批准 MEPC.1/Circ.918 水下清洗指引。","maturity":"行业管理与指引；制定中的框架不等于已生效法规。","relevance":"影响清洗机器人与涂层兼容性、废物控制和作业记录。","limitation":"约束性文书另见 PPR 13 和 MEPC 84 记录。","period":"background","source":"IMO","grade":"原文已核","stage":"政策跟踪","fields":["环保法规","表面处理"],"analysis":["船底清洗可能影响涂层完整性及废物排放。","指引可用于整理涂层兼容性与清洗记录要求。","核对作业港、船旗国和涂料厂商具体要求，跟进后续文书。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"verification":"厂商披露 · 2026-12-14","addedAt":"2026-12-13","id":"damen-ambpr","title":"Damen 船厂接收五台 AMBPR 机器人","originalTitle":"Damen Shiprepair Dunkerque takes delivery of Autonomous Mobile Blast & Paint Robots","authors":"Damen","institution":"Damen Shiprepair Dunkerque","date":"2025-02","firstOnline":"未核实","type":"船厂／厂商资料","region":"法国","language":"英文","category":"标准与产业","tags":["现场部署","喷砂","喷涂","清洗"],"doi":"","patent":"","url":"https://www.damen.com/services/shiprepair/projects/dsdu-takes-delivery-of-five-ambpr-robots","summary":"船厂披露接收五台移动式喷砂与喷涂机器人，利用可更换作业头覆盖船体整修流程。","evidence":"页面此前披露喷涂速度可达 100 平方米/小时。厂商资料，未经独立验证。","maturity":"已披露船厂交付；长期运行表现未核实。","relevance":"提供清洗、表面处理和喷涂一体化部署案例。","limitation":"厂商资料，未经独立验证。发布时间在回溯窗口之前，单列高相关案例。","period":"background","company":"Damen","source":"Damen","grade":"厂商披露","stage":"交付应用","fields":["产业应用","智能装备","表面处理","涂装工艺"],"analysis":["喷砂、喷涂和清洗的切换时间影响坞修效率。","五台设备交付是应用线索。标称喷涂速度不代表整班产能。","向船厂索取含移位、换头、清洗及返工时间的班次记录。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"verification":"摘要已核 · 2026-12-14","addedAt":"2026-12-13","id":"japan-climber","title":"气动与永磁吸附船体爬壁机器人","originalTitle":"Ship Hull Wall-Climbing Robot Utilizing Pneumatic Pressure and Permanent Magnets","authors":"Akihito Matsubasa、Toshiki Arakawa、Haruka Kiya、Ryunoshin Hida、Hajime Kimura","institution":"未核实","date":"2025-07-31","firstOnline":"2025-07-31","type":"同行评审研究","region":"日本","language":"日文／英文摘要","category":"机器人与自动化","tags":["气动驱动","永磁吸附","越障","船体分段"],"doi":"10.2534/jjasnaoe.41.113","patent":"","url":"https://www.jstage.jst.go.jp/article/jjasnaoe/41/0/41_113/_article/-char/en","summary":"结合气动缸驱动与永磁吸附，面向船体壁面维护和检查辅助作业。","evidence":"J-STAGE 摘要记录垂直爬升 1.8 米/分钟、转向 150 度/分钟。钢壁和船体分段实验中，结构柔性仍限制倒挂行走。","maturity":"实验室及船体分段实验；天花板行走受结构柔性影响。","relevance":"为涂装、检查机器人提供附着与移动机构参考。","limitation":"尚不据此认定已完成喷涂作业集成；本版未复核全文。","period":"background","source":"J-STAGE","grade":"摘要已核","stage":"实验室","fields":["智能装备","船舶部位"],"analysis":["立面移动与倒挂工况的附着条件差异明显。","分段试验支持移动方案评估，喷涂集成证据尚缺。","进一步核实附加载荷、曲率和管缆牵引下的试验边界。"],"analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14","revisedAt":"2026-12-14"},{"id":"ppr13","title":"船舶生物污损管理拟采用独立文书","originalTitle":"Sub-Committee on Pollution Prevention and Response (PPR 13)","url":"https://www.imo.org/en/mediacentre/meetingsummaries/pages/ppr-13th-session.aspx","date":"2026-02-13","source":"IMO","authors":"IMO","institution":"IMO","type":"法规与指引","summary":"PPR 13 建议以独立文书管理船舶生物污损，成立通信组推进框架工作。","evidence":"会议于 2 月 9–13 日举行。此处日期为闭会日。","limitation":"该建议需结合后续 MEPC 决定解读。","company":"","addedAt":"2026-12-14","tags":[],"language":"英文","region":"国际","grade":"原文已核","stage":"政策跟踪","fields":["环保法规"],"analysis":["清洗与防污记录需要统一管理。","独立文书路径意味着管理要求可能进一步细化。","参见后续 MEPC 84 决定，保留制度演变记录。"],"verification":"原文已核 · 2026-12-14","analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"id":"mepc84","title":"IMO 同意制定船舶生物污损管理独立文书","originalTitle":"Marine Environment Protection Committee, MEPC 84th session","url":"https://www.imo.org/en/mediacentre/meetingsummaries/pages/temporary-mepc-84th-session.aspx","date":"2026-05-01","source":"IMO","authors":"IMO","institution":"IMO","type":"法规与指引","summary":"MEPC 84 同意制定具有法律约束力的独立文书，控制船舶生物污损带来的入侵水生物种转移。","evidence":"会议于 4 月 27 日至 5 月 1 日举行。此处日期为闭会日。","limitation":"制定方向已确定，后续文本、实施日期和具体要求仍需追踪。","company":"","addedAt":"2026-12-14","tags":[],"language":"英文","region":"国际","grade":"原文已核","stage":"政策跟踪","fields":["环保法规","产业应用"],"analysis":["生物污损管理正从建议性措施走向文书制定。","涂层选型、维护记录与水下清洗可纳入同一追踪表。","跟踪下一阶段草案和适用范围，当前勿按已生效新规执行。"],"verification":"原文已核 · 2026-12-14","analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"id":"micron","title":"阿克苏诺贝尔推出自更新型游艇防污涂层","originalTitle":"AkzoNobel Launches Self-Renewing Yacht Coating","url":"https://www.coatingsworld.com/breaking-news/akzonobel-launches-self-renewing-yacht-coating/","date":"2026-12-08","source":"Coatings World","authors":"Coatings World","institution":"Coatings World","type":"行业报道","summary":"International 品牌推出 Micron ReGen，面向游艇，用浸水后持续更新的表面控制附着。","evidence":"报道描述了无杀生剂路线和亲疏水并存的微孔层，产品性能仍需独立复核。","limitation":"产品宣传不代表远洋商船的长期表现。","company":"阿克苏诺贝尔","addedAt":"2026-12-14","tags":["Micron ReGen","游艇","无杀生剂"],"language":"英文","region":"国际","grade":"报道已核","stage":"产品发布","fields":["涂装材料","环保法规","产业应用"],"analysis":["无杀生剂方案能否兼顾静置防污与旧漆复涂？","表面持续更新值得比较，应用边界仍为游艇。","查阅技术数据表和兼容性清单，索取不同海域的同期对照。"],"verification":"报道已核 · 2026-12-14","analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"id":"apc","title":"韩国船厂完成四艘化学品船货舱重涂","originalTitle":"Advanced Polymer Coatings Completes Recoating on Tankers in Korea","url":"https://www.coatingsworld.com/breaking-news/advanced-polymer-coatings-completes-recoating-on-tankers-in-korea/","date":"2026-12-04","source":"Coatings World","authors":"Coatings World","institution":"Coatings World","type":"行业报道","summary":"据报道，APC 在韩国丽水船厂完成四艘船龄约十年的化学品船重涂，采用 MarineLINE 体系。","evidence":"项目涉及四艘 25,000 载重吨船。报道中的另两艘为后续计划，未计入交付。","limitation":"尚缺独立检验、长期服役和停坞成本记录。","company":"APC","addedAt":"2026-12-14","tags":["货舱","MarineLINE","化学品船"],"language":"英文","region":"韩国","grade":"报道已核","stage":"交付应用","fields":["船舶部位","涂装工艺","产业应用","质量检测"],"analysis":["化学品船中期重涂需要统筹货种、固化和停坞周期。","同船队案例有助于追踪后续表现，四艘施工无法推断全寿命成本。","核对耐货清单、固化记录与复检周期，再开展同型船比较。"],"verification":"报道已核 · 2026-12-14","analyst":"AI 研读 · 随版整理","reviewedAt":"2026-12-14"},{"id":"feed-f560f72f82c7e73d46","source":"Crossref · 防污","type":"期刊论文","title":"耐久型海洋防污的阴离子两亲共聚物涂层","originalTitle":"Anionic Amphiphilic Copolymer Coatings for Durable Marine Antifouling","url":"https://doi.org/10.1021/acs.biomac.6c01755","date":"2026-12-01","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1021/acs.biomac.6c01755","firstOnline":"2026-12-01","authors":"Jinwoo Lee、Jong Hwan Suh、Sung Min Kang","institution":"Biomacromolecules","summary":"期刊题录 · Biomacromolecules。仅核对登记字段，实验结果待查。"},{"id":"feed-e43953692906ab81cd","source":"Crossref · 防污","type":"期刊论文","title":"多功能海洋防污涂层研究进展与趋势","originalTitle":"Recent advances and emerging trends in multifunctional marine antifouling coatings","url":"https://doi.org/10.26599/frict.2026.9441343","date":"2026-11-24","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.26599/frict.2026.9441343","firstOnline":"2026-11-24","authors":"Zhen Zhang、Jiaming Wang、Zhanglin Yang、Yuhong Liu","institution":"Friction","summary":"期刊题录 · Friction。仅核对登记字段，实验结果待查。"},{"id":"feed-15ae1dc189955e8d0f","source":"Crossref · 防污","type":"期刊论文","title":"铜锌配合物海洋防污涂层与密度泛函理论研究","originalTitle":"Sustainable antifouling marine coatings based on thiosemicarbazide Schiff-base Cu(II) and Zn(II) complexes: experimental evaluation and DFT insights","url":"https://doi.org/10.1038/s41598-026-73030-8","date":"2026-11-24","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":["密度泛函理论"],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1038/s41598-026-73030-8","firstOnline":"2026-11-24","authors":"H. Abd El-Wahab、M. M. Elsawy、Nashwa M. Saleh、Essam M. Eliwa、Amr Zeina、Ahmed A. Elhenawy","institution":"Scientific Reports","summary":"期刊题录 · Scientific Reports。仅核对登记字段，实验结果待查。"},{"id":"feed-3a5b1eef53c3f76979","source":"Crossref · 防污","type":"期刊论文","title":"更正公告｜海洋设施无菌石莼防污策略","originalTitle":"Correction: Bio-based antifouling strategy using sterile Ulva lactuca cultivation for marine structures","url":"https://doi.org/10.3389/fmars.2026.2038808","date":"2026-12-01","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.3389/fmars.2026.2038808","firstOnline":"2026-12-01","authors":"Shin Hirayama、Kazuya Urata、Miyuki Kusumoto、Yasuyuki Ikegami","institution":"Frontiers in Marine Science","summary":"期刊题录 · Frontiers in Marine Science。仅核对登记字段，实验结果待查。"},{"id":"feed-39f5b278339746de06","source":"Crossref · 防污","type":"期刊论文","title":"两种防污剂对海洋微藻的毒性比较","originalTitle":"Marine microalgae under chemical stress: comparative toxicity of antifouling biocides DCOIT and dichlofluanid","url":"https://doi.org/10.1007/s10646-026-03203-8","date":"2026-11-30","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1007/s10646-026-03203-8","firstOnline":"2026-11-30","authors":"Muryllo Santos Castro、Debora Carolina Costa Privado、Ana Cecília Francio、Pablo Santos Guimarães、Gilberto Fillmann、Camila de Martinez Gaspar Martins、Marianna Basso Jorge、Ricardo Luvizotto-Santos","institution":"Ecotoxicology","summary":"期刊题录 · Ecotoxicology。仅核对登记字段，实验结果待查。"},{"id":"feed-acd15bbdfa4a403feb","source":"Crossref · 防污","type":"期刊论文","title":"改性氰酸酯树脂多功能海洋防污涂层","originalTitle":"Eu3+-La3+-uCNT/Imide-Toughened Cyanate Ester Resin Multifunctional Coating for Marine Antifouling","url":"https://doi.org/10.3390/ma19234962","date":"2026-11-23","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.3390/ma19234962","firstOnline":"2026-11-23","authors":"Yihong Zhao、Nan Chen、Xuezhong Gong、Yao Wang、Olga Grigoryeva、Jun Li、Ihor Rusetskyi、Mykhailo Danilov","institution":"Materials","summary":"期刊题录 · Materials。仅核对登记字段，实验结果待查。"},{"id":"feed-6abb6f844642d402dc","source":"Crossref · 防污","type":"期刊论文","title":"ASTM A36 碳钢用船舶涂层性能评价","originalTitle":"Evaluation of Marine Coatings on The ASTM A36 Carbon Steel","url":"https://doi.org/10.24071/t90w1e74","date":"2026-12-04","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.24071/t90w1e74","firstOnline":"2026-12-04","authors":"Akbar Haryo Wicaksono、Rando Tungga Dewa、Ahmad Meiza Safiqry、Immanuel Heprianto Simanjuntak、Muhammad Rizky、Nick Holson Mangiring Silalahi","institution":"International Journal of Applied Sciences and Smart Technologies","summary":"期刊题录 · International Journal of Applied Sciences and Smart Technologies。仅核对登记字段，实验结果待查。"},{"id":"feed-5303fa95a7ed8316a5","source":"Crossref · 防污","type":"期刊论文","title":"海洋防护用高熵合金涂层的力学性能","originalTitle":"High entropy alloys coatings for marine protection with improved mechanical properties","url":"https://doi.org/10.1038/s41598-026-82182-6","date":"2026-11-26","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1038/s41598-026-82182-6","firstOnline":"2026-11-26","authors":"Dumitru Mitrica、Laura-Madalina Cursaru、Laurentiu-Florin Mosinoiu、Arcadii Sobetkii、Stefania Caramarin、Alexandru-Cristian Matei、Mihaela Marilena Stancu、Ionelia Voiculescu","institution":"Scientific Reports","summary":"期刊题录 · Scientific Reports。仅核对登记字段，实验结果待查。"},{"id":"feed-91034457251bd4a525","source":"Crossref · 防污","type":"期刊论文","title":"自生水凝胶表面的双交联防污涂层","originalTitle":"A Dual-Crosslinked Coating with a Stable Self-generating Hydrogel Surface and Suppressed Water Permeation for Intrinsic Marine Antifouling","url":"https://doi.org/10.1021/acsami.6c18863","date":"2026-11-23","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1021/acsami.6c18863","firstOnline":"2026-11-23","authors":"Haofeng Xiao、Kai Zhang、Taijiang Gui、Shuxue Zhou","institution":"ACS Applied Materials & Interfaces","summary":"期刊题录 · ACS Applied Materials & Interfaces。仅核对登记字段，实验结果待查。"},{"id":"feed-546885de693f4fadb0","source":"Crossref · 防腐","type":"期刊论文","title":"可指示损伤并在日照下自修复的海洋防护涂层","originalTitle":"Intelligent AIEgen‐Based Metal–Organic Framework Coatings for Damage‐Reporting and Sunlight‐Healable Marine Protection","url":"https://doi.org/10.1002/adfm.79994","date":"2026-11-30","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1002/adfm.79994","firstOnline":"2026-11-30","authors":"Xin Zhang、Xiangyu Li、Zhiqun Yu、Wenxiu He、Jinming Wei、Meng Li、Mengfei Li、Mingxing Zhang","institution":"Advanced Functional Materials","summary":"期刊题录 · Advanced Functional Materials。仅核对登记字段，实验结果待查。"},{"id":"feed-e4e8cf194e4a14365a","source":"Crossref · 防腐","type":"期刊论文","title":"模拟热带海洋气候下铝合金水性涂层可靠性评价","originalTitle":"Study on Reliability Evaluation Methods of Aluminum Alloy Waterborne Coatings Under Simulated Tropical Marine Climate Conditions","url":"https://doi.org/10.3390/met16121370","date":"2026-12-10","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.3390/met16121370","firstOnline":"2026-12-10","authors":"Yuxin Shu、Rui Wang、Min Zhao、Xiaoguang Sun、Hao Yu、Kui Xiao","institution":"Metals","summary":"期刊题录 · Metals。仅核对登记字段，实验结果待查。"},{"id":"feed-6631d6b8dab8f3cc04","source":"Crossref · 防腐","type":"期刊论文","title":"海洋环境吸波防腐双功能涂层设计综述","originalTitle":"Protection Mechanisms, Design Strategies, and Research Progress of Dual‐Functional EMW Absorption and Anticorrosive Coatings in Marine Environments","url":"https://doi.org/10.1002/adfm.79949","date":"2026-11-27","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1002/adfm.79949","firstOnline":"2026-11-27","authors":"Zhenglin Liu、Jiaqi Tao、Hanyu Zou、Long Qin、Dongxue Yin、Boyuan Zhang、Chaofan Wang、Jianbiao Ye","institution":"Advanced Functional Materials","summary":"期刊题录 · Advanced Functional Materials。仅核对登记字段，实验结果待查。"},{"id":"feed-0104e3c7fb313b9609","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"含咪唑三元共聚物用于环氧固化调控与海洋防污","originalTitle":"Imidazole containing terpolymer for regulating epoxy curing and enhancing marine antifouling performance","url":"https://doi.org/10.1016/j.porgcoat.2026.110824","date":"2026-12-11","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.porgcoat.2026.110824","authors":"Zelin Liu、Picheng Chen、Hongzhen Liu、Shifa Su、Luyang Sun、Na Zhang、Yanqing Wang、Yuetao Liu","institution":"Progress in Organic Coatings","summary":"OpenAlex 索引日期，首发时间待核。Progress in Organic Coatings"},{"id":"feed-57698cbc1c7666ee41","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"光响应水性硅基污损释放涂层研究","originalTitle":"BiVO4-TiO2/Sr2MgSi2O7 dual-Z heterojunction for light-responsive waterborne silicone fouling-release coatings with enhanced round-the-clock marine antifouling abilities","url":"https://doi.org/10.1016/j.mtchem.2026.104207","date":"2026-12-09","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.mtchem.2026.104207","authors":"Sinan Hao、齐育红、Binge Feng、Zhanping Zhang","institution":"Materials Today Chemistry","summary":"OpenAlex 索引日期，首发时间待核。Materials Today Chemistry"},{"id":"feed-7441e76ca7a281c754","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"海洋生物污损防治与防污涂层研究进展","originalTitle":"Marine biofouling prevention and antifouling coatings: Advances and perspectives","url":"https://doi.org/10.1016/j.porgcoat.2026.110821","date":"2026-12-08","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.porgcoat.2026.110821","authors":"Shuaihan Guo、Shanghai Wei、Wei Gao、Yuxin Wang","institution":"Progress in Organic Coatings","summary":"OpenAlex 索引日期，首发时间待核。Progress in Organic Coatings"},{"id":"feed-d6d75d4303b3ff1f51","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"船体带电纳米防污涂层 ARBOK-Glide","originalTitle":"ARBOK-Glide (Charged-Nano Antifouling Coating for Marine Hulls)","url":"https://doi.org/10.5281/zenodo.24661112","date":"2026-11-29","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.5281/zenodo.24661112","authors":"Michael Vischmidt、D. B. Ponomarenko","institution":"Zenodo (CERN European Organization for Nuclear Research)","summary":"OpenAlex 索引日期，首发时间待核。Zenodo (CERN European Organization for Nuclear Research)"},{"id":"feed-3f4cd8b9917538a25c","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"基于酸碱响应复合物的仿生海洋抗菌防污涂层","originalTitle":"Bioinspired enzyme-mimetic coating based on pH-switchable Bi2MoO6/Ce-MOF complex for marine antibacterial and antifouling","url":"https://doi.org/10.1016/j.ces.2026.125709","date":"2026-11-26","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.ces.2026.125709","authors":"Xueling Zhu、Chao Wang、Nan Wang、Ding Guo、Xinyu Tan、Rongrong Chen、Jizhou DUAN","institution":"Chemical Engineering Science","summary":"OpenAlex 索引日期，首发时间待核。Chemical Engineering Science"},{"id":"feed-4f997c92469424e95d","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"面向机器学习的防污聚合物构效数据集","originalTitle":"A Curated Dataset of Marine Antifouling Polymers for Machine Learning-Based Structure–Property Prediction","url":"https://doi.org/10.5281/zenodo.24502223","date":"2026-11-25","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.5281/zenodo.24502223","authors":"Li","institution":"Zenodo (CERN European Organization for Nuclear Research)","summary":"OpenAlex 索引日期，首发时间待核。Zenodo (CERN European Organization for Nuclear Research)"},{"id":"feed-80b00708853236e81c","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"原位银纳米结构用于海洋涂层防污与防腐","originalTitle":"In-situ grown silver-halloysite nanostructures for high-performance antifouling and anticorrosion polybenzoxazine-PDMS marine coating","url":"https://doi.org/10.1016/j.corsci.2026.114444","date":"2026-11-23","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.corsci.2026.114444","authors":"王世兵、Shibin Wang、Shuyang Tan、Zhiquan Lang、Wei Li、Yajun Deng、Jianhua Wu","institution":"Corrosion Science","summary":"OpenAlex 索引日期，首发时间待核。Corrosion Science"},{"id":"feed-ed87ff6acc21e34cd6","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"原位生长水凝胶涂层的响应式防污与防腐","originalTitle":"Ag-induced coordination reconstruction in an in situ grown ZIF-7/hydrogel coating for pH-responsive marine antifouling and corrosion protection","url":"https://doi.org/10.1016/j.ijbiomac.2026.155403","date":"2026-11-22","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.ijbiomac.2026.155403","authors":"Yuhan Liu、Xiaoyan He、Ziquan Zhou、Haihuan Sun、Xiuqin Bai、Chengqing Yuan","institution":"International Journal of Biological Macromolecules","summary":"OpenAlex 索引日期，首发时间待核。International Journal of Biological Macromolecules"},{"id":"feed-03f7543542c02a2f55","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"双仿酶活性掺锆钼酸铋的海洋防污研究","originalTitle":"Zr-doped bismuth molybdate with dual enzyme-like catalytic activities for marine antifouling","url":"https://doi.org/10.1016/j.jmst.2026.08.122","date":"2026-11-13","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1016/j.jmst.2026.08.122","authors":"Xueling Zhu、Ding Guo、Nan Wang、XiaohongJI、Rongrong Chen、Jun Wang、Jizhou Duan","institution":"Journal of Material Science and Technology","summary":"OpenAlex 索引日期，首发时间待核。Journal of Material Science and Technology"},{"id":"feed-4b6ce497482b570616","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"加入山梨酸锌与钛基材料的环氧聚酰胺防腐防污涂层","originalTitle":"Zinc sorbate/Ti-MXene-incorporated epoxy–polyamide paint coating for marine anticorrosion and antifouling applications","url":"https://doi.org/10.1007/s11998-026-01391-w","date":"2026-11-12","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.1007/s11998-026-01391-w","authors":"Manikandan Thiyagarajan、N. P. Ajay、Aakash Carthick Radjendirane、Saradh Prasad Rajendra、Chao Yan、Subramania Angaiah","institution":"Journal of Coatings Technology and Research","summary":"OpenAlex 索引日期，首发时间待核。Journal of Coatings Technology and Research"},{"id":"feed-e42239f04bdf1d36b5","source":"OpenAlex · 海洋涂层","type":"学术题录","title":"静态海洋设施用水解自更新型聚氨酯防污涂层","originalTitle":"Bio-Derived Urushiol-Polycaprolactone Polyurethane Coatings with Hydrolysis-Induced Surface Renewal for Sustainable Marine Antifouling of Static Infrastructure","url":"https://doi.org/10.3390/polym18222818","date":"2026-11-11","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","doi":"10.3390/polym18222818","authors":"Wenhao Lin、Tingfu Li、Xiaoxiao Zheng、Guocai Zheng、Jipeng Chen、Fengcai Lin、Weibin Bai、Jianrong Xia","institution":"Polymers","summary":"OpenAlex 索引日期，首发时间待核。Polymers"},{"id":"feed-d6e36ca12e33de9fad","source":"IMO · MEPC","type":"法规与指引","title":"MEPC 83 会议纪要 · 清洗指引与生物污损议题","originalTitle":"MEPC 83rd session · 涂装或污损相关议题","url":"https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/MEPC-83rd-session.aspx","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"会议纪要命中相关关键词，请核实决定内容、适用对象和生效状态。"},{"id":"feed-15e0b785792ba79ece","source":"IMO · PPR","type":"法规与指引","title":"PPR 12 会议纪要 · 涂装与污损相关线索","originalTitle":"PPR 12th session · 涂装或污损相关议题","url":"https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/PPR-12th-session.aspx","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"会议纪要命中相关关键词，请核实决定内容、适用对象和生效状态。"},{"id":"feed-742b7d06e547c3595c","source":"IMO · PPR","type":"法规与指引","title":"PPR 11 会议纪要 · 涂装与污损相关线索","originalTitle":"PPR 11th session · 涂装或污损相关议题","url":"https://www.imo.org/en/MediaCentre/MeetingSummaries/Pages/PPR-11th-session.aspx","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"会议纪要命中相关关键词，请核实决定内容、适用对象和生效状态。"},{"id":"feed-ede795778f7bce04a8","source":"ABS","type":"机构公告","title":"ABS 生物污损管理指南","originalTitle":"Biofouling Guidelines","url":"https://ww2.eagle.org/en/rules-and-resources/regulatory-updates/biofouling-guidelines.html","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"从ABS公开目录发现，来源发布日期及全文待核。"},{"id":"feed-c59fe802533bf2a4e2","source":"Coatings World","type":"行业资讯","title":"立邦船舶涂料与马来西亚 Shin Yang Trading 合作","originalTitle":"Nippon Paint Marine Malaysia Partners with Shin Yang Trading","url":"https://www.coatingsworld.com/breaking-news/nippon-paint-marine-malaysia-partners-with-shin-yang-trading/","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"从Coatings World公开目录发现，来源发布日期及全文待核。"},{"id":"feed-59430912c62f565b6c","source":"Coatings World","type":"行业资讯","title":"Steelpaint 为土耳其船舶提供防腐保护","originalTitle":"Steelpaint Provides Corrosion Protection to Türkiye Ships","url":"https://www.coatingsworld.com/breaking-news/steelpaint-provides-corrosion-protection-to-turkiye-ships/","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"从Coatings World公开目录发现，来源发布日期及全文待核。"},{"id":"feed-5ad0acdb4638617019","source":"Coatings World","type":"行业资讯","title":"立邦印度计划推出 NIPPON CERAMO","originalTitle":"Nippon Paint India to Launch NIPPON CERAMO, Expanding Its Marine Coatings Portfolio","url":"https://www.coatingsworld.com/breaking-news/nippon-paint-india-to-launch-nippon-ceramo-expanding-its-marine-coatings-portfolio/","date":"日期待核","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","summary":"从Coatings World公开目录发现，来源发布日期及全文待核。"},{"id":"feed-6408d9bce184839f3d","source":"新闻 · 国际厂商","type":"行业资讯","title":"阿克苏诺贝尔游艇涂料新品的媒体报道","originalTitle":"AkzoNobel launches self-renewing yacht coating to combat fouling - Indian Chemical News","url":"https://news.google.com/rss/articles/CBMitAFBVV95cUxON3pCLWxkYWNoQ2U5RVh1RWJQajNRcGRwbTZ2S2dLamhLTXoxMlFzdkN0Zlk1YTBISlZPalUtWUdTRVFzRXpseGQ5S0JHMnBrMnBFLWtMYVhvb2s5eE5TZEROUVh2a281a09ic1RNaTFZbFN6OEU1WXNxU2hOVldUQndGb1lndU5uQmM5QTRIYlVRTUJfbmhTTVJCbW5aSVpfLV9YV21UbXB0ZDNIUWxRclJDeFrSAbsBQVVfeXFMUElEMVQtaGctdU1yNnM3a2VxTW9xc2ZtSm1UV2ozUFVxbGZ2bUxpSktNdUhUOGVuSmhGVlJ2T1BVVzdXWFRWNnd0Ql9UTUVaUzZFN2U5cGhhV21oNzNwdDd5SUZBTVY0Q0xuZ1VIUW1LZ0xoNDlrUlhHeXZKS3lXZGRJa3ZvRFJtVjllekxWcDFsWWVvUnhqX0lNX0UxMnpTc3dsQzE2QXFYUjhBTFRwNm1MaVdwN2ttWkZnWQ?oc=5","date":"2026-12-09","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"Indian Chemical News","summary":"Indian Chemical News · 订阅标题线索，需回看发布方原文。"},{"id":"feed-985d3ecff9fe04778e","source":"新闻 · 国际厂商","type":"行业资讯","title":"海虹老人发布硅基涂层船只起吊建议的报道","originalTitle":"Hempel issues advice to boaters about lifting boats with silicone coatings - Marine Industry News","url":"https://news.google.com/rss/articles/CBMirAFBVV95cUxNRDh3akdNV2lDWnV2d0R2OVJYVlNZVDdMZkRLMDRvN2c3TGRMa0R1UkdPcHZKM3lIWTFGYkRqT2lSbWtyU3dlNHhjcVlsZEw5SU9NX3hWd1F4VnJOOEUyUTFpWEZkM0JEbnNqRXItYUdLTVM3SUJrZk5aWllDV282TnZqb0ZfckNQaWJpVE1fRXo3QWdSZHJ2d21aZ2xKdHp4VUJCZGNEWnVBUmU2?oc=5","date":"2026-11-27","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"Marine Industry News","summary":"Marine Industry News · 订阅标题线索，需回看发布方原文。"},{"id":"feed-52368c8381b3181130","source":"新闻 · 国际厂商","type":"行业资讯","title":"佐敦与 Knutsen 液化天然气船新造项目涂料供应线索","originalTitle":"Jotun to Supply Coatings for Knutsen LNG Newbuild Project - Marine News Magazine","url":"https://news.google.com/rss/articles/CBMifEFVX3lxTFBVMlNEdFduZDVHcEZnNDEzOHZUQnlOT0pPWnhoU0YzMFJJMDVpV1o4NVFENWZjZm1yUGpCWEMtcUhQSVBZSXFvbW1takh5WnhpWEZLQnNUd3dxRHdNbVR2cVVxUDZjM2EtMUkzOTF3bnVNTzl2N1VXNzJ4SF8?oc=5","date":"2026-11-18","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"Marine News Magazine","summary":"Marine News Magazine · 订阅标题线索，需回看发布方原文。"},{"id":"feed-0d51534c6b51a3eeef","source":"新闻 · 国际厂商","type":"行业资讯","title":"马来西亚东部船舶涂料供应合作线索","originalTitle":"Shin Yang Trading and Nippon Paint Marine Malaysia partner to strengthen coatings supply in East Malaysia - Cyprus Shipping News","url":"https://news.google.com/rss/articles/CBMi3gFBVV95cUxPZ3Uya1lEbDlwd2hsRVlqOVBCalV1UjhuX241bm1JQWxHSk9sT0V6X2xJZUFodkFOSnd2NTREeWNERExKdnpZSVMwd0k5bldRZzdfQ2t4cWl6MFN4MXM3TVJiOVNzZXhDeWNta0xVZnh6Q3BXUFMxU0NPOXl0TnBsRGVqQ2VOekNIQkdtZlQ4eGJUak5pMlZfQm81UG1IQ1lTOUx0cE1ISTVncWhxVG8xa01rWkdWOExSSFFrUFBReUxpSU9fNl9tUXlnNHJ1OGpObEdhUHRicndHYXk2cGc?oc=5","date":"2026-11-11","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"Cyprus Shipping News","summary":"Cyprus Shipping News · 订阅标题线索，需回看发布方原文。"},{"id":"feed-d577081550a35d2d45","source":"新闻 · 船级社","type":"行业资讯","title":"Neptune Robotics 与 DNV 船体清洗和检测标准合作线索","originalTitle":"Neptune Robotics and DNV Sign MOU on Robotic Hull Cleaning and Inspection Standards under MPA Innovation Programme - 巴士的報","url":"https://news.google.com/rss/articles/CBMi-gFBVV95cUxPOG9wdlZXX2EyTG82MGJjNnVnYXJoQTYyVFI4eE13ODRpcTh5dWpWWXRvX25sZmJsYTg1OEpMbUFuWVZQTlNtVk5iRERTTGN0RDNuU0ExZ2ZUNnJkejUwVFFWT2pxV3VtTlRSN0pFVzNBM0llQ0o2ekZKdXQ1aE1lcXhSdTVHTFk2LW1KZmphTEVmRnVQdkJiZllXaWVjZjhPclpGc1gxZDNHMTdOMDFqbk83SWxyQUJJS1Y4SGZmMjQtYlN0NFkySHpNUS1xZ0tabDNOTnpKU3ZiZzdmZlFBZXpXWE5BMTEzSjh5MVZub1QxZUdUbEMtZUln?oc=5","date":"2026-12-14","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"巴士的報","summary":"巴士的報 · 订阅标题线索，需回看发布方原文。"},{"id":"feed-85d340716f743ba091","source":"新闻 · 船级社","type":"行业资讯","title":"佐敦船体涂层性能项目报道","originalTitle":"Recent Jotun’s project highlights the role of coatings in hull performance - safety4sea","url":"https://news.google.com/rss/articles/CBMingFBVV95cUxQRnpMcFhHbURlNUlCOS1Hd1lQNEo0bkNPdmxzS2tVSk5DUW5kak8weXNHOWtaWFJZaDdpZkJzWHJJMHh4V1NUbURadE1TbS1nZWthWjRQbkJScDN5bkFjNlJWVVFBRXdTT0lUWnd6WWtHNkVJUGFNWmU1OHhKZEFuOWdoSlpBSm5HU0xMUTJhVENuMy1xT2lrVC1PV3Jndw?oc=5","date":"2026-09-30","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"safety4sea","summary":"safety4sea · 订阅标题线索，需回看发布方原文。"},{"id":"feed-d5a7d268e045c55bab","source":"新闻 · 国内船厂","type":"行业资讯","title":"新一代双高脉冲船舶涂装激光清洗设备正式发布 - 国际科技创新中心","originalTitle":"新一代双高脉冲船舶涂装激光清洗设备正式发布 - 国际科技创新中心","url":"https://news.google.com/rss/articles/CBMicEFVX3lxTE5xMnNqVVdWd0t5Rktsbjl4TjVyZ2FyRTV3STNraEJDazF0NGExNXY4d0RMeVBpNFpwRzY3bTZ1XzB3MmJuTU5kek1VVElnVXVvY2NpdEtSTV9wbnJ3czEtWXJFeVloYnJHdDFyZ01mRTc?oc=5","date":"2026-11-10","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"国际科技创新中心","summary":"国际科技创新中心 · 订阅标题线索，需回看发布方原文。"},{"id":"feed-0829426a4c1114c613","source":"新闻 · 国内船厂","type":"行业资讯","title":"“精激光·创未来”新一代双高脉冲船舶涂装激光清洗产品发布会在广州举办 - 中华网","originalTitle":"“精激光·创未来”新一代双高脉冲船舶涂装激光清洗产品发布会在广州举办 - 中华网","url":"https://news.google.com/rss/articles/CBMicEFVX3lxTE1Rc3dWQ3BoM3MtcmEtLTNra0ctOGpvdjlUbFMtemt2NGFGaWJVREdfNDFGR09oaDdTMXgtVWMtekJ2WjY0blRUZlB6ZmZXNkhVeS1JOFlHN2lCOGFvTnZiOEJNRGtwTXZYbzBSRFpOQVM?oc=5","date":"2026-11-08","addedAt":"2026-12-14","grade":"题录线索","stage":"待评估","verification":"自动收录 · 正文待核","tags":[],"limitation":"建议先核实来源、试验条件及适用范围。","institution":"中华网","summary":"中华网 · 订阅标题线索，需回看发布方原文。"},{"doi":"","patent":"","documentNumber":"CB/T 4632—2026、CB/T 4633—2026","addedAt":"2026-12-15","firstOnline":"2026-11-16","period":"background","id":"miit-ship-block-coating-2026-4632-4633","title":"船体分段涂装的工艺数据和数字化检测有了行业标准","originalTitle":"中华人民共和国工业和信息化部公告（2026 年第 29 号），附件 1 第 284、285 项","authors":"中华人民共和国工业和信息化部","institution":"工业和信息化部科技司","date":"2026-11-16","basis":"公告网页发布日期，成文日 2026-11-10","type":"行业标准公告","region":"中国","language":"中文","category":"标准与产业","tags":["船体分段","喷砂喷漆","干膜厚度","数字化检测"],"fields":["涂装工艺","质量检测","船舶部位"],"url":"https://www.miit.gov.cn/jgsj/kjs/wjfb/art/2026/art_ff0f437b6a1c4e4ab2483d1d5c41389c.html","supportURL":"https://www.miit.gov.cn/cms_files/filemanager/1226211233/attach/202611/203fce20419548d2ab8ec4a7bfaeb635.pdf#page=77","source":"工业和信息化部","grade":"官方公告","stage":"已发布，待实施","summary":"两项配套标准分别覆盖船体分段喷砂喷漆的数据采集，以及涂层质量的数字化检测。公告将实施日列为 2027 年 2 月 1 日。","evidence":"附件第 284 项涉及采集内容、采集方式和数据保存。第 285 项列出外观、干膜厚度、漏涂点和附着力等检测环节。","maturity":"船舶行业标准，适用于建造阶段的船体分段。","relevance":"可用于梳理喷涂机器人作业记录与质量检验记录需要关联的环节。","limitation":"核对了公告及目录。抽检频次、验收阈值和具体字段须查标准正文，本次未核实。","verification":"已核对部委原始公告与附件第 77 页。"},{"doi":"","patent":"","documentNumber":"","addedAt":"2026-12-15","firstOnline":"2026-08-18","period":"background","id":"hull-robots-review-li-2026","title":"爬壁、轨道和高架喷涂机器人分别适合哪些船体外板作业？","originalTitle":"船舶外板喷涂机器人研究现状及关键技术进展","authors":"李传涛、姚玉南、范世东、秦伟民","institution":"武汉理工大学、南通象屿海装股份有限公司","date":"2026-08-18","basis":"期刊论文页的网络发布日期","type":"期刊综述","region":"中国","language":"中文","category":"机器人与自动化","tags":["外板喷涂","曲面跟随","三维重建","路线比较"],"fields":["智能装备","涂装工艺","质量检测"],"url":"https://canb.cbpt.cnki.net/portal/journal/portal/client/paper/7e21ee59546b13f14a9e0dea569f42f0","source":"船舶工程","grade":"已核期刊摘要","stage":"研究综述","summary":"作者比较了三类外板喷涂设备的活动范围、承载能力和现场准备工作，讨论了曲面跟随与在线质检的难点。","evidence":"综述覆盖驱动、三维重构、规划、质量及环保五方面。爬壁设备要兼顾载荷和涂层保护，轨道与高架设备分别受布设和移动条件约束。","maturity":"面向船厂方案比较的文献综述。","relevance":"有助于按作业空间和喷涂质量要求缩小设备选型范围。","limitation":"期刊页面可读摘要。各设备的现场对照工时、全文和 DOI 未核实。","verification":"已核作者、机构、论文摘要及网络发布日期。"},{"doi":"10.1088/1755-1315/1585/1/012038","patent":"","documentNumber":"","addedAt":"2026-12-15","firstOnline":"2026-02-24","period":"background","id":"iop-2026-1585-012038-hull-primer","title":"履带式机器人在船坞外板上试喷底漆","originalTitle":"Design of an Automated Ship Hull Painting System During the Docking Process Using Crawler Robot","authors":"Jonathan Ryan Gagat Rahino、Raden Sjarief Widjaja、Adi Novitarini Putri","institution":"Institut Teknologi Sepuluh Nopember","date":"2026-02-24","basis":"IOP 会议论文在线公开日期","type":"同行评审会议论文","region":"印度尼西亚","language":"英文","category":"机器人与自动化","tags":["履带机器人","外板底漆","样机试验"],"fields":["智能装备","涂装工艺"],"url":"https://doi.org/10.1088/1755-1315/1585/1/012038","supportURL":"https://scholar.its.ac.id/en/publications/design-of-an-automated-ship-hull-painting-system-during-the-docki/","source":"IOP 会议论文集","grade":"已读论文","stage":"样机试验","summary":"研究团队制作履带式喷涂样机，测试船舶进坞时水线以上外板底漆作业的控制参数。","evidence":"论文表 3 记录不同底盘驱动设置与伺服延时下的试验用时。在 4 毫秒延时下，表中四组设置的用时分别为 77、46、32 和 24 秒。","maturity":"原型测试，整船作业能力未核实。","relevance":"可用于确定后续试验要同步记录的底盘运动、喷枪摆动和膜厚指标。","limitation":"单次试验用时不能换算为整船净作业效率。现场干膜厚度分布、曲面附着和长期可靠性未核实。","verification":"已核 IOP 原文、试验表与作者机构记录。"},{"doi":"10.11902/1005.4537.2026.001","patent":"","documentNumber":"","addedAt":"2026-12-15","firstOnline":"未核实","period":"background","id":"jcscp-2026-001-epoxy-mos2","title":"环氧防腐涂层在盐水浸泡 720 小时后的阻抗表现","originalTitle":"引入聚氨酯/纳米MoS₂协同提升环氧树脂基复合涂层的韧性与耐蚀性研究","authors":"王旭、黄峰、胡骞、袁玮、戴明杰、郑德培","institution":"武汉科技大学湖北省海洋工程材料及服役安全工程技术研究中心","date":"2026","basis":"期刊标注为 2026 年第 46 卷第 6 期，具体发布日期未核实","type":"期刊研究论文","region":"中国","language":"中文","category":"材料与工艺","tags":["环氧防腐","聚氨酯","二硫化钼","阻抗"],"fields":["涂装材料","质量检测"],"url":"https://www.jcscp.org/article/2026/1005-4537/1005-4537-2026-46-6-1885.shtml","source":"中国腐蚀与防护学报","grade":"已核期刊摘要","stage":"实验室浸泡试验","summary":"研究考察聚氨酯改性与纳米二硫化钼填料对环氧涂层的韧性和耐蚀性的影响。","evidence":"期刊摘要报告，在 3.5% 氯化钠溶液中浸泡 720 小时后，复合涂层在 0.01 Hz 的阻抗约为 1.2 × 10⁸ Ω·cm²。","maturity":"实验室材料评价。","relevance":"为船舶防腐候选涂层提供了可复查的浸泡时间、介质与电化学测试条件。","limitation":"未核实实船暴露、施工性及维护周期。低频阻抗不能直接推算船体使用寿命。","verification":"已核期刊题录、DOI 和公开摘要。全文及确切首发日未核实。"},{"stream":"cross","sector":"风电叶片","id":"cross-10.1007/s40430-026-06776-x","url":"https://doi.org/10.1007/s40430-026-06776-x","doi":"10.1007/s40430-026-06776-x","date":"2026-09-02","addedAt":"2026-12-15","source":"Springer","title":"风电叶片的膜厚累积模型，能否减少船艏曲面返喷？","originalTitle":"Optimal trajectory planning for a wind turbine blade spray painting robot using a paint film accumulation model","type":"跨行业研究","fields":["涂装工艺","智能装备","质量检测"],"stage":"船用待验证","verification":"摘要已核 · 2026-12-15","grade":"摘要已核","authors":"Hao Lu、Wei Zhang、Guanyu Wang、Ran Liang、Xiaohua Shi","institution":"Journal of the Brazilian Society of Mechanical Sciences and Engineering","summary":"研究将膜厚累积模型与轨迹规划结合，在风电叶片自由曲面上权衡均匀性与效率。","evidence":"作者报告拟合得到的表面平均湿膜厚度为 205–235 μm。该数字属于叶片实验，不能作为船用验收值。","limitation":"复材叶片与焊接钢板的边界、涂料流变和遮挡条件不同。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船艏、船艉曲率变化会造成搭接区膜厚波动。","可借鉴其建模和规划思路，按船用涂料重新标定。","在同一代表性曲板上比较现有路径与优化路径，记录湿膜分布、干膜合格率、返工面积和总工时。"],"tags":["喷涂","风电","轨迹","曲面","膜厚","WFT"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"工业冲砂","id":"cross-10.3390/s26165281","url":"https://doi.org/10.3390/s26165281","doi":"10.3390/s26165281","date":"2026-08-20","addedAt":"2026-12-15","source":"Sensors","title":"用喷嘴振动信号判断冲砂工况","originalTitle":"Vibration Measurement at Outlet Nozzle for Optimizing Steel Grit Blasting","type":"跨行业研究","fields":["表面处理","智能装备","质量检测"],"stage":"船用待验证","verification":"原文已核 · 2026-12-15","grade":"原文已核","authors":"Milan Sigmund、Tomas Fryza、Jiri Schimmel、Jiri Neuwirth","institution":"Sensors","summary":"研究用喷嘴处的振动信号识别钢砂喷射的压力档位，关注供气端与末端状态的偏差。","evidence":"论文报告在 2 bar 分档条件下，最佳压力分类准确率为 90.8%。该指标只反映实验中的分档识别。","limitation":"船坞背景振动、软管状态、喷嘴磨损和磨料粒度均可能影响分类。识别结果不能代替清洁度验收。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船厂长软管作业时，供气端读数可能无法反映末端工况。","振动信号可作为过程异常提示的候选依据。","在现有合规作业条件下采集配对记录，以实测压力作对照，评估误报、漏报及换磨料后的稳定性。"],"tags":["冲砂","喷砂","钢砂","压力","振动传感"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"储罐检修","id":"cross-10.61762/pajevol9iss2art001","url":"https://doi.org/10.61762/pajevol9iss2art001","doi":"10.61762/pajevol9iss2art001","date":"2025-06-30","addedAt":"2026-12-15","source":"Crossref","title":"储罐机器人如何衔接表面处理与涂装","originalTitle":"Comprehensive Evaluation Of Robotic Storage Tank Blasting and Coating Technology Capability","type":"跨行业研究","fields":["表面处理","涂装工艺","智能装备"],"stage":"船用待验证","verification":"摘要已核 · 2026-12-15","grade":"摘要已核","authors":"Armi Faizal Awang、Stephanie Goh Siaw Tien、M Aswadi Ton Alias、M Zaini M Zakaria","institution":"Platform A Journal of Engineering","summary":"储罐维护研究比较了机器人超高压水、湿式磨料处理和涂装能力，讨论与人工配合。","evidence":"摘要报告相应测试满足研究中的质量要求，作者建议继续开展试点。","limitation":"圆罐壁面可达性不能代表压载舱内部。密闭空间作业条件需另行评估。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["大型钢壁作业中，机器人切换工序和人工补边会占用工时。","可优先研究平直外板或大型分段的工序交接。","分开统计有效作业、换机、遮挡补做和复验时间，结合清洁度、闪锈和干膜数据比较整班产能。"],"tags":["冲砂","喷砂","湿喷砂","除锈","储罐","涂装机器人"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"金属表面检测","id":"cross-10.1504/ijsurfse.2025.144836","url":"https://doi.org/10.1504/ijsurfse.2025.144836","doi":"10.1504/ijsurfse.2025.144836","date":"2025","addedAt":"2026-12-15","source":"OpenAlex","title":"机器视觉能否辅助冲砂后粗糙度抽检？","originalTitle":"Non-contact surface roughness measurement of blasted specimens using machine vision technique","type":"跨行业研究","fields":["质量检测","表面处理"],"stage":"船用待验证","verification":"摘要已核 · 2026-12-15","grade":"摘要已核","authors":"Kyungmok Kim","institution":"International Journal of Surface Science and Engineering","summary":"研究从喷丸和喷砂试样的显微图像提取反射特征，估计表面粗糙度。","evidence":"作者讨论十点平均粗糙度 Rz 的测量。试样图像指标与现场采用的表面轮廓验收指标需要逐项对应。","limitation":"图片受残尘、光照和尺度影响。粗糙度、盐分和清洁度是不同验收项。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["大面积外板点测难以覆盖所有异常区域。","可先用视觉筛查离群区域，再安排复测。","在不同光照和磨料条件下，用同位置的现场仪器读数对照，统计漏检率与重复性。"],"tags":["机器视觉","冲砂","喷砂","粗糙度","Rz"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"钢桥维护","id":"cross-10.1016/j.autcon.2012.04.014","url":"https://doi.org/10.1016/j.autcon.2012.04.014","doi":"10.1016/j.autcon.2012.04.014","date":"2012-11","addedAt":"2026-12-15","source":"Crossref","title":"复杂钢桥冲砂中的人机协作","originalTitle":"Human–robot–environment interaction interface for robotic grit-blasting of complex steel bridges","type":"跨行业研究","fields":["智能装备","表面处理"],"stage":"船用待验证","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"P. Chotiprayanakul、D.K. Liu、G. Dissanayake","institution":"Automation in Construction","summary":"桥梁研究关注复杂钢结构冲砂的人、机器人与环境之间的交互界面。","evidence":"题名与 DOI 已核，未复核作业速度、质量和对比数据。","limitation":"历史文献，用于方法回溯。需要查证设备现状及相近船厂已有应用。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船体分段的肋板与加强筋周边容易出现作业盲区。","可以研究由人工指定困难区域、机器人处理可达区域的分工。","对照同一分段的可达面积、人工接管次数、漏处理区域与返工时间。"],"tags":["桥梁","钢结构","喷砂","冲砂","机器人","人机协作"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"汽车制造","id":"cross-10.1007/s35724-021-0453-7","url":"https://doi.org/10.1007/s35724-021-0453-7","doi":"10.1007/s35724-021-0453-7","date":"2021-03","addedAt":"2026-12-15","source":"Crossref","title":"汽车少飞漆涂装与船体标识施工","originalTitle":"Audi Adopts \"Overspray-Free Painting\" in Series Production","type":"跨行业研究","fields":["涂装工艺","智能装备","环保法规"],"stage":"船用待验证","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"","institution":"IST International Surface Technology","summary":"行业文献题名提及奥迪的无过喷涂装应用。可从局部、边界清楚的涂装任务入手评估。","evidence":"现有依据为出版题录。未验证涂料黏度范围、膜厚、转移效率或节约比例。","limitation":"汽车漆与高固体分船用漆差异很大，不可直接推断大面积船体适用性。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船名、吃水标志和局部色带遮蔽耗时。","可研究汽车精细施涂技术能否减少边缘飞漆和遮蔽工时。","先核对获准材料的工艺兼容性，再比较边缘偏差、单位面积耗漆量与遮蔽工时。"],"tags":["少飞漆","过喷","喷涂","汽车","色带","遮蔽"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"汽车检测","id":"cross-10.1109/tthz.2026.3656299","url":"https://doi.org/10.1109/tthz.2026.3656299","doi":"10.1109/tthz.2026.3656299","date":"2026-05","addedAt":"2026-12-15","source":"Crossref","title":"汽车涂层太赫兹测厚与模型辅助反演","originalTitle":"THz Automotive Paint Thickness Sensing Leveraging Physics-Informed Neural Network","type":"跨行业研究","fields":["质量检测","涂装工艺"],"stage":"同类已有船用研究","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"Yida Wu、Songbo Cui、Lin Du、Kaushik Sarker、Zijian Zhang、Jianghao Li","institution":"IEEE Transactions on Terahertz Science and Technology","summary":"汽车漆膜测量文献把太赫兹检测与物理信息神经网络相结合。","evidence":"2007 年已有船用漆膜太赫兹测量实验文献。此处应追踪新算法能否改善多层和曲面测量，不能宣称首次引入船舶。","limitation":"早期船用研究不能证明该汽车算法已经适用。实验室测量也不能替代现场验收。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["多层重防腐体系中，测量单层厚度较困难。","可研究新型反演方法对层间信号重叠的处理能力。","先检索已有船用测试，再按底材、配方和含水状态分组，与独立膜厚参考值做盲测。"],"tags":["汽车","太赫兹","膜厚","测厚","THz"],"language":"英文","region":"未核实","related":"https://doi.org/10.1364/otst.2007.tub5"},{"stream":"cross","sector":"汽车制造","id":"cross-10.1016/j.engappai.2026.115797","url":"https://doi.org/10.1016/j.engappai.2026.115797","doi":"10.1016/j.engappai.2026.115797","date":"2026-10","addedAt":"2026-12-15","source":"Crossref","title":"汽车漆面双模态成像缺陷识别","originalTitle":"Automated defect detection for automotive paint surface using dual-modality imaging","type":"跨行业研究","fields":["质量检测","智能装备"],"stage":"船用待验证","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"Songyu Hu、Yueming Wang、Jingran Kang、Cheng Guo、Weiyang Li、Zhen Gao","institution":"Engineering Applications of Artificial Intelligence","summary":"题录提出使用两种成像方式自动检测汽车涂装表面缺陷。","evidence":"仅确认论文题名和出版信息，具体缺陷类别和识别性能待核。","limitation":"汽车面漆与船用厚浆涂层的纹理、光泽、缺陷定义有差异。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船体表面可能存在反光、焊缝和遮挡。","不同成像信号的互补性值得先在局部试件上研究。","按流挂、漏涂、焊缝和正常表面建立对照样本，验证误报和漏检。"],"tags":["视觉","汽车","表面缺陷","漏涂","成像"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"汽车产线","id":"cross-10.1109/cisr70722.2026.11680434","url":"https://doi.org/10.1109/cisr70722.2026.11680434","doi":"10.1109/cisr70722.2026.11680434","date":"2026-08","addedAt":"2026-12-15","source":"Crossref","title":"汽车车身点云与多机器人协同喷涂","originalTitle":"Point Cloud-Based Multi-Robot Collaborative Spray-Painting Trajectory Planning and Production Line Simulation for Automotive Body","type":"跨行业研究","fields":["智能装备","涂装工艺"],"stage":"船用待验证","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"Ziheng Wang、Jiahui Chen、Bing Wei、Hongjian Zhao","institution":"2026 3rd International Conference on Intelligent Systems and Robotics (CISR)","summary":"题录涉及车身点云、多台喷涂机器人协作和产线仿真。","evidence":"仅核到题录，尚未确认真实产线节拍或实物试验。","limitation":"车身重复性高，船舶分段的尺寸波动与遮挡情况须另行验证。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["船舶分段需要在多个工位之间合理划分喷涂区域。","可评估按点云几何分配任务能否减少交接区重喷或遗漏。","用同一分段点云对比任务划分方案，记录交接区膜厚偏差、等待时间和遗漏面积。"],"tags":["点云","汽车","协同喷涂","机器人"],"language":"英文","region":"未核实"},{"stream":"cross","sector":"工业过程监测","id":"cross-10.17973/mmsj.2026_11_2026098","url":"https://doi.org/10.17973/mmsj.2026_11_2026098","doi":"10.17973/mmsj.2026_11_2026098","date":"2026-11-11","addedAt":"2026-12-15","source":"Crossref","title":"用应变信号跟踪磨料冲砂过程","originalTitle":"MONITORING THE ABRASIVE BLASTING PROCESS USING STRAIN GAUGE FORCE MEASUREMENT","type":"跨行业研究","fields":["表面处理","质量检测"],"stage":"船用待验证","verification":"题录线索 · 2026-12-15","grade":"题录线索","authors":"JIRI NEUWIRTH、DAVID ZUROVEC、JAKUB HLOSTA、JAN DIVIS、JIRI ROZBROJ、LEO KASPERCIK","institution":"MM Science Journal","summary":"题名提出通过应变计测力监测磨料喷射过程。","evidence":"只核到题录，传感信号与清理效果之间的关系尚待复核。","limitation":"不要用单个过程信号作为涂装前质量合格的结论。","analyst":"AI 迁移评估 · 供课题筛选","analysis":["冲砂作业缺少连续反映过程变化的记录。","可考察力信号和振动信号能否互相补充。","对照过程数据与表面轮廓、清洁度复测结果，比较单一信号和多信号的误判率。"],"tags":["冲砂","喷砂","应变","过程监测"],"language":"英文","region":"未核实"},{"id":"cross-10.3390/jcs9080453","source":"Crossref · 冲砂机器人","doi":"10.3390/jcs9080453","title":"冲砂废料在复合材料中的回收与再利用","originalTitle":"Recycling and Reuse of Grit Blasting Waste for Composite Materials: Directions, Properties and Physical Chemistry Approaches","url":"https://doi.org/10.3390/jcs9080453","addedAt":"2026-12-15","date":"2025-08-21","firstOnline":"2025-08-21","authors":"Konstantinos Kavalarakis、Evangelia C. Vouvoudi、Ioannis A. Kartsonakis","institution":"Journal of Composites Science","type":"跨行业线索","summary":"综述涉及船舶维护中冲砂废料的回收利用及重金属风险。","stage":"已有船用研究","grade":"摘要已核","verification":"摘要已核 · 2026-12-15","tags":["工业表面处理","控尘与回收","喷砂","冲砂"],"limitation":"已有船舶领域讨论。应分别评估废料组成、浸出风险和处置合规性。","stream":"cross","sector":"材料回收","fields":["环保法规"],"relevance":"可对照船厂冲砂废料的分类和再利用条件。"},{"id":"cross-10.56131/pstp.2026.30.1.465","source":"Crossref · 少飞漆喷涂","doi":"10.56131/pstp.2026.30.1.465","title":"汽车喷房气流速度的计算流体力学建模","originalTitle":"CFD MODELING OF AIRFLOW VELOCITY IN AUTOMOTIVE PAINT BOOTH","url":"https://doi.org/10.56131/pstp.2026.30.1.465","addedAt":"2026-12-15","date":"2026-09-14","firstOnline":"2026-09-14","authors":"Daivis Gedaminskas、Sergėjus Rimovskis、Artūras Sabaliauskas、Ramūnas Ignatavičius","institution":"PROFESSIONAL STUDIES: THEORY AND PRACTICE","type":"跨行业线索","summary":"喷房气流方向 · 检索喷房气流管理对分段涂装的参考价值。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["汽车制造","喷房气流"],"limitation":"仅题名匹配，船舶应用情况未核实。复核空间尺度、通风条件与污染物监测口径。","stream":"cross","sector":"汽车制造","fields":["环保法规"],"relevance":"检索喷房气流管理对分段涂装的参考价值。"},{"id":"cross-10.2351/7.0001692","source":"Crossref · 少飞漆喷涂","doi":"10.2351/7.0001692","title":"汽车白色复合漆层的激光清洗与在线监测","originalTitle":"Laser cleaning of white composite automotive paint layers using online monitoring methods","url":"https://doi.org/10.2351/7.0001692","addedAt":"2026-12-15","date":"2025-03-03","firstOnline":"2025-03-03","authors":"Xuechen Liu、Yang Bai、Tianxuan Bian、Jingyan Yang、Yi Li、Wenrui Duan","institution":"Journal of Laser Applications","type":"跨行业线索","summary":"汽车复合漆层清洗过程的在线监测。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["汽车制造","激光清洗","在线监测"],"limitation":"仅题名匹配，船舶应用情况未核实。以涂层体系和现场光照为变量，对照人工检查与仪器实测。","stream":"cross","sector":"汽车制造","fields":["表面处理","质量检测"],"relevance":"评估旧漆去除中基材损伤的监测条件。"},{"id":"cross-10.17277/jamt-2026-11-01-057-068","source":"Crossref · 少飞漆喷涂","doi":"10.17277/jamt-2026-11-01-057-068","title":"汽车复材制造中回用漆雾颗粒","originalTitle":"Circular manufacturing of automotive composites: reusing paint mist particles for enhanced sustainability","url":"https://doi.org/10.17277/jamt-2026-11-01-057-068","addedAt":"2026-12-15","date":"2026-05-23","firstOnline":"2026-05-23","authors":"A. V. Dmitriev、V. E. Zinurov、V. V. Kharkov、R. Ya. Bikkulov、S. R. Egorova","institution":"Journal of Advanced Materials and Technologies","type":"跨行业线索","summary":"研究汽车复合材料中回用漆雾颗粒的思路。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["汽车制造","漆雾回收"],"limitation":"仅题名匹配，需核查漆雾成分、固化方式与废物管理规定。","stream":"cross","sector":"汽车制造","fields":["环保法规"],"relevance":"考察喷涂废物的回收与再利用。"},{"id":"cross-10.1109/ciop70680.2026.11778157","source":"Crossref · 少飞漆喷涂","doi":"10.1109/ciop70680.2026.11778157","title":"多角度与物理约束下的汽车多层漆膜太赫兹反演","originalTitle":"Terahertz Inversion of Automotive Multilayer Paint Using Multiple Angles and Physical Constraints","url":"https://doi.org/10.1109/ciop70680.2026.11778157","addedAt":"2026-12-15","date":"2026-07","firstOnline":"待核","authors":"Adam Cecetka、Yida Wu、Lin Du、Xiaojun Wu","institution":"2026 17th International Conference on Information Optics and Photonics (CIOP)","type":"跨行业线索","summary":"涂层检测方向 · 跟踪非接触涂层检测或表面监测手段。","stage":"同类已有船用研究","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["汽车制造","涂层检测"],"limitation":"2007 年已有船用漆膜太赫兹研究。本条具体方案的船用性能待核。","stream":"cross","sector":"汽车制造","fields":["质量检测"],"relevance":"跟踪非接触涂层检测或表面监测手段。","related":"https://doi.org/10.1364/otst.2007.tub5"},{"id":"cross-10.58286/33022","source":"Crossref · 在线测厚","doi":"10.58286/33022","title":"玻纤复合材料表面涂层的手持式太赫兹无损测厚","originalTitle":"Handheld Terahertz Optoelectronic FMCW Radar for Nondestructive Thickness Measurements of Paint Coatings on Glass Fiber-Reinforced Composites","url":"https://doi.org/10.58286/33022","addedAt":"2026-12-15","date":"2026-07","firstOnline":"2026-07","authors":"Fraunhofer Institute of Industrial Mathematics ITWM、Shiva Mohammadzadeh、Fraunhofer Institute of Industrial Mathematics ITWM、Raphael Hussung、Fraunhofer Institute of Industrial Mathematics ITWM、Dominik Gundacker、Fraunhofer Institute of Industrial Mathematics ITWM、Maris Bauer","institution":"e-Journal of Nondestructive Testing","type":"跨行业线索","summary":"涂层检测方向 · 跟踪非接触涂层检测或表面监测手段。","stage":"同类已有船用研究","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","涂层检测"],"limitation":"2007 年已有船用漆膜太赫兹研究。本条具体方案的船用性能待核。","stream":"cross","sector":"通用工业","fields":["质量检测"],"relevance":"跟踪非接触涂层检测或表面监测手段。","related":"https://doi.org/10.1364/otst.2007.tub5"},{"id":"cross-10.1007/978-981-95-8232-7_48","source":"Crossref · 在线测厚","doi":"10.1007/978-981-95-8232-7_48","title":"曲面几何补偿在太赫兹涂层测厚中的应用","originalTitle":"Terahertz Non-Destructive Testing Technology for Coating Thickness Measurement Based on Surface Geometric Compensation","url":"https://doi.org/10.1007/978-981-95-8232-7_48","addedAt":"2026-12-15","date":"2026","firstOnline":"2026-06-02","authors":"Wen-Tao Yang、Ji-Yang Zhang、Jiao-Jiao Ren、Jian Gu、Dan-Dan Zhang、Li-Juan Li","institution":"Lecture Notes in Electrical Engineering","type":"跨行业线索","summary":"涂层检测方向 · 跟踪非接触涂层检测或表面监测手段。","stage":"同类已有船用研究","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","涂层检测"],"limitation":"2007 年已有船用漆膜太赫兹研究。本条具体方案的船用性能待核。","stream":"cross","sector":"通用工业","fields":["质量检测"],"relevance":"跟踪非接触涂层检测或表面监测手段。","related":"https://doi.org/10.1364/otst.2007.tub5"},{"id":"cross-10.12913/22998624/211615","source":"Crossref · 清洁度与粗糙度","doi":"10.12913/22998624/211615","title":"磨料变化对 SS400 钢喷砂后粗糙度与腐蚀速率的影响","originalTitle":"The influence of abrasive material variations in sandblasting on surface roughness and corrosion rate of mild steel SS400","url":"https://doi.org/10.12913/22998624/211615","addedAt":"2026-12-15","date":"2026-01-01","firstOnline":"2026-01-01","authors":"Akbar Zulkarnain、Fyrdha Nur Sannya Hardyanti、Henry Widya Prasetya、Dadang Sanjaya Atmaja、Dimas Adi Perwira","institution":"Advances in Science and Technology Research Journal","type":"跨行业线索","summary":"表面轮廓方向 · 评估冲砂后快速筛查表面轮廓的可能性。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["工业表面处理","表面轮廓","喷砂","冲砂"],"limitation":"仅题名匹配，船舶应用情况未核实。按钢板类型和磨料分组，与现场验收方法对照。","stream":"cross","sector":"工业表面处理","fields":["质量检测"],"relevance":"评估冲砂后快速筛查表面轮廓的可能性。"},{"id":"cross-10.1117/12.3086882","source":"Crossref · 曲面喷涂","doi":"10.1117/12.3086882","title":"IRB5510 喷涂机器人的轨迹优化","originalTitle":"Trajectory optimization of IRB5510 spray painting robot","url":"https://doi.org/10.1117/12.3086882","addedAt":"2026-12-15","date":"2025-11-04","firstOnline":"待核","authors":"Junhui Xia、Daohua Lu","institution":"Second International Conference on Image Processing, Intelligent Control, and Computer Engineering (IPICE 2025)","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.1177/09544054261465789","source":"Crossref · 曲面喷涂","doi":"10.1177/09544054261465789","title":"喷涂机器人的路径规划与优化","originalTitle":"Trajectory planning and optimization method for spray robot spraying","url":"https://doi.org/10.1177/09544054261465789","addedAt":"2026-12-15","date":"2026-07-28","firstOnline":"2026-07-28","authors":"Zijie Wang、Shuaijie Huang、Haitao Yuan、Zhiqiang Liu","institution":"Proceedings of the Institution of Mechanical Engineers, Part B: Journal of Engineering Manufacture","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.12677/airr.2026.154101","source":"Crossref · 曲面喷涂","doi":"10.12677/airr.2026.154101","title":"多角度自适应喷涂机器人的设计与实现","originalTitle":"Design and Implementation of a Multi-Angle Adaptive Spray Painting Robot","url":"https://doi.org/10.12677/airr.2026.154101","addedAt":"2026-12-15","date":"2026","firstOnline":"待核","authors":"川婷 李","institution":"Artificial Intelligence and Robotics Research","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.1007/978-981-92-2440-1_20","source":"Crossref · 曲面喷涂","doi":"10.1007/978-981-92-2440-1_20","title":"双机器人喷涂及码垛工作站仿真","originalTitle":"Simulation of a Dual-IRB2600 Robot Workstation for Spray Painting and Palletizing","url":"https://doi.org/10.1007/978-981-92-2440-1_20","addedAt":"2026-12-15","date":"2026","firstOnline":"2026-07-01","authors":"Mingxuan Xu、Guojun Yuan、Dan Wang","institution":"Lecture Notes in Mechanical Engineering","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.2139/ssrn.6740739","source":"Crossref · 曲面喷涂","doi":"10.2139/ssrn.6740739","title":"基于建筑信息模型的机器人喷涂轨迹生成框架","originalTitle":"A BIM-Driven Decoupled Cognitive Framework for Algorithmic Trajectory Generation in Robotic Spray Painting","url":"https://doi.org/10.2139/ssrn.6740739","addedAt":"2026-12-15","date":"2026","firstOnline":"待核","authors":"Chung-Wei Feng、Hsin-Yu Kuo、Min-Wei Zhang、Yu-Yang Wu、Tsung-Chin Hou","institution":"","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.32604/cmc.2026.077651","source":"Crossref · 曲面喷涂","doi":"10.32604/cmc.2026.077651","title":"臂轨协同喷涂机器人的工作空间计算与仿真","originalTitle":"Calculation Method and Simulation for Workspace of Arm–Rail Coordinated Spray Painting Robot","url":"https://doi.org/10.32604/cmc.2026.077651","addedAt":"2026-12-15","date":"2026","firstOnline":"2026","authors":"Kai Li、Guolei Wang、Dunmin Lu、Yanbin Yao、Zhiyong Li","institution":"Computers, Materials & Continua","type":"跨行业线索","summary":"曲面喷涂方向 · 考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["通用工业","曲面喷涂"],"limitation":"仅题名匹配，船舶应用情况未核实。比较同一试件的实测膜厚、补涂面积与总耗时。","stream":"cross","sector":"通用工业","fields":["涂装工艺"],"relevance":"考察喷涂轨迹或膜厚控制向板架和曲面外板迁移的条件。"},{"id":"cross-10.36629/2686-9896-2025-1-248-249","source":"Crossref · 回收与控尘","doi":"10.36629/2686-9896-2025-1-248-249","title":"冲砂操作人员的粉尘暴露研究","originalTitle":"EFFECT OF DUST ON THE BODY OF THE ABRASIVE BLASTING OPERATOR DURING THE WORK","url":"https://doi.org/10.36629/2686-9896-2025-1-248-249","addedAt":"2026-12-15","date":"2025-04-28","firstOnline":"待核","authors":"Ekatirina Vinogradova、Natal'ya Malyshkina","institution":"Modern Technologies and Scientific and Technological Progress","type":"跨行业线索","summary":"控尘与回收方向 · 考察船厂冲砂的粉尘和废料管理。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["工业表面处理","控尘与回收","喷砂","冲砂"],"limitation":"仅题名匹配，船舶应用情况未核实。复核废物成分、回收边界及二次污染风险。","stream":"cross","sector":"工业表面处理","fields":["环保法规"],"relevance":"考察船厂冲砂的粉尘和废料管理。"},{"id":"cross-10.30880/ijie.2026.18.02.015","source":"Crossref · 回收与控尘","doi":"10.30880/ijie.2026.18.02.015","title":"磨料冲砂中粉尘及结晶二氧化硅暴露控制研究","originalTitle":"Assessment of RBD Palm Oil-in-Water Emulsion to Reduce Dust Exposure and Crystalline Silica in Abrasive Blasting","url":"https://doi.org/10.30880/ijie.2026.18.02.015","addedAt":"2026-12-15","date":"2026-04-28","firstOnline":"2026-04-28","authors":"Muhammad Ikhwanuddin K. Samsudin、Hanis Zakaria2、Muhammad Firdaus Abdul Rahman、Mohd Azham Azmi、Suhaimi Hassan、Noorul Azreen Azis、Ridwan Abdurrahman","institution":"International Journal of Integrated Engineering","type":"跨行业线索","summary":"控尘与回收方向 · 考察船厂冲砂的粉尘和废料管理。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["工业表面处理","控尘与回收","喷砂","冲砂"],"limitation":"仅题名匹配，船舶应用情况未核实。复核废物成分、回收边界及二次污染风险。","stream":"cross","sector":"工业表面处理","fields":["环保法规"],"relevance":"考察船厂冲砂的粉尘和废料管理。"},{"id":"cross-10.4236/odem.2025.133010","source":"Crossref · 回收与控尘","doi":"10.4236/odem.2025.133010","title":"矿渣磨料冲砂的铍暴露评估","originalTitle":"Assessment of Beryllium Exposure in Abrasive Blasting with Slag Abrasives","url":"https://doi.org/10.4236/odem.2025.133010","addedAt":"2026-12-15","date":"2025","firstOnline":"待核","authors":"Kevin Guth、Marie Bourgeois、Raymond Harbison","institution":"Occupational Diseases and Environmental Medicine","type":"跨行业线索","summary":"控尘与回收方向 · 考察船厂冲砂的粉尘和废料管理。","stage":"船用待验证","grade":"题录线索","verification":"自动匹配 · 原文待核","tags":["工业表面处理","控尘与回收","喷砂","冲砂"],"limitation":"仅题名匹配，船舶应用情况未核实。复核废物成分、回收边界及二次污染风险。","stream":"cross","sector":"工业表面处理","fields":["环保法规"],"relevance":"考察船厂冲砂的粉尘和废料管理。"}],"reports":[{"id":"2026-12-13","date":"2026-12-13","title":"船舶涂装与机器人 · 首期资料整理","window":"2025-12-13 至 2026-12-13","status":"首期整理 · 来源待复核","overview":"本版整理 8 条既有资料，其中 3 条按期刊日期暂列回溯窗口，5 条为高相关历史资料。首次在线日期未完全核实，不能把期刊日期等同于首次发表日期。","trends":["材料：关注水性自抛光涂层与船舶海试证据。","机器人：关注复杂曲面轨迹、磁吸附与预处理废物回收。","部署：需结合实际船厂作业条件评估质量与效率。"],"scope":"本版沿用本对话首期检索的公开链接，覆盖中英文以及日本资料的英文摘要；尚未执行新一轮检索。优先期刊、IMO 与船厂原始资料。","keywords":"ship hull coating / painting robot / climbing robot / marine antifouling / 船体喷涂 / 爬壁除锈 / 水性防污 / 生物污损","unavailable":"部分论文全文、首次在线日期、作者机构、专利法律状态及最新法规进度未核实。未收录可确认的专利、会议论文、压载舱及船舱部署资料；后续需补充。","recordIds":["waterborne-zinc","outer-panel-robot","hull-trajectory","paint-vision","waterjet-recovery","imo-biofouling","damen-ambpr","japan-climber"],"kind":"baseline"}],"orig":[{"verification":"来源待复核","addedAt":"2026-12-13","id":"waterborne-zinc","title":"水性丙烯酸锌自抛光防污涂层","originalTitle":"Ecofriendly solutions for marine fouling: Synthesis and performance evaluation of waterborne zinc acrylate self-polishing coatings","authors":"Ketian Gao 等","institution":"完整机构待核实","date":"2026-01","firstOnline":"未核实","type":"同行评审研究","region":"未核实","language":"英文","category":"材料与工艺","tags":["低 VOC","水性涂料","防污","商船海试"],"doi":"10.1016/j.porgcoat.2025.109754","patent":"","url":"https://www.sciencedirect.com/science/article/pii/S0300944025007039","summary":"以水性锌丙烯酸自抛光乳液开发低 VOC 防污涂层，并提出无溶剂制备方法。","evidence":"此前整理的摘要报告静态防污约 180 天、动态约 320 天、附着强度约 4.8 MPa，并称有 12 个月商船海试。数值和试验条件待对照原文复核。","maturity":"实验室测试与商船海试（据论文摘要）；尚不据此认定已规模应用。","relevance":"可用于研究低 VOC 船体防污涂层及与机器人喷涂工艺的适配。","limitation":"本版未获取全文；适用航速、海域、施工窗口及首次在线日期未核实。","period":"current"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"outer-panel-robot","title":"复杂曲面船舶外板喷涂机器人","originalTitle":"Design and performance assessment of ship outer panel spraying robot","authors":"未核实","institution":"未核实","date":"2026-07","firstOnline":"未核实","type":"同行评审研究","region":"未核实","language":"英文","category":"机器人与自动化","tags":["外板喷涂","曲面适应","膜厚控制"],"doi":"10.1016/j.cirpj.2026.03.002","patent":"","url":"https://www.sciencedirect.com/science/article/abs/pii/S1755581726000362","summary":"通过姿态调整、横向往复及升降机构适应复杂船体外板曲面，并开展喷涂参数实验。","evidence":"此前摘要记录的优化组合：喷距 250 mm、速度 0.3 m/s、压力 0.5 MPa；适用条件待全文复核。","maturity":"样机和工艺实验；长期船厂部署未核实。","relevance":"直接面向船体外板自动喷涂与膜厚一致性。","limitation":"仅有此前整理的公开摘要；作者及完整评价条件未核实。","period":"current"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"hull-trajectory","title":"大尺度船体喷涂轨迹规划","originalTitle":"Robotic Trajectory Planning for Spray Painting of Large-Scale Ship Hulls","authors":"Jiajian He、Yingjuan Zhou、Xiaogang Yuan、Yizhuo Jia、Bo Zhou","institution":"东南大学；江苏自动化研究所","date":"2026-11-24","firstOnline":"未核实","type":"同行评审研究","region":"中国","language":"英文","category":"机器人与自动化","tags":["路径规划","船体网格","离线编程"],"doi":"10.3390/jmse14232234","patent":"","url":"https://www.mdpi.com/2077-1312/14/23/2234","summary":"利用半边数据结构及拓扑重建处理大型船体网格，为喷涂机器人生成轨迹。","evidence":"此前资料显示采用哈希表去重与半边索引提升网格处理效率；本版未复核量化比较数据。","maturity":"算法研究；按单机器人运行，工艺参数来自合作船厂。","relevance":"支撑大型曲面船体喷涂的离线编程。","limitation":"不同涂料、环境及多机器人协同下的泛化有待研究；本版来源待复核。","period":"current"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"paint-vision","title":"除漆机器人实时目标检测","originalTitle":"基于轻量化与注意力机制的船舶除漆机器人实时目标检测","authors":"袁小芳、李潘、孙荣武等","institution":"湖南大学等（完整机构待核实）","date":"2026-01-25","firstOnline":"2025-04-07","type":"同行评审研究","region":"中国","language":"中文","category":"机器人与自动化","tags":["机器视觉","边缘推理","除漆"],"doi":"10.13471/j.cnki.acta.snus.ZR20240344","patent":"","url":"https://zsdz.publish.founderss.cn/en/article/doi/10.13471/j.cnki.acta.snus.ZR20240344/","summary":"将轻量化模块与注意力机制引入 YOLOv5，面向船舶除漆机器人的实时检测需求。","evidence":"此前摘要报告平均检测精度 84.1%、边缘设备推理 26.6 帧/秒；设备和数据集细节待复核。","maturity":"实验数据集验证；船厂粉尘、遮挡与光照变化条件下的表现未核实。","relevance":"可为除漆机器人提供作业目标识别。","limitation":"首次在线为 2025 年，单列为高相关资料，不计作近 12 个月首次发布的新资料。","period":"background"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"waterjet-recovery","title":"高压水回收式外板爬壁除锈机器人","originalTitle":"高压水回收式船体外板爬壁除锈机器人设计及分析","authors":"孙德平、刘奕彤、孙立新、孙凌宇","institution":"江南造船；河北工业大学","date":"2025 年第 11 期（具体日期未核实）","firstOnline":"未核实","type":"同行评审研究","region":"中国","language":"中文","category":"机器人与自动化","tags":["爬壁","高压水除锈","真空回收","磁吸附"],"doi":"","patent":"","url":"https://cnki.istiz.org.cn/kcms/detail/detail.aspx?dbcode=CJFD&dbname=CJFD2025&filename=JMDB202511021","summary":"将高压水除锈、真空回收及永磁吸附集成于船体外板爬壁机器人。","evidence":"此前摘要称 Halbach 磁阵使驱动轮吸附力提升 58%，有实船外板测试；比较基准待复核。","maturity":"仿真与实船测试（据摘要）；持续效率和可靠性未核实。","relevance":"对应涂装前表面预处理及废水回收。","limitation":"发表日期精度不足，作为高相关资料收录，不计入窗口新增。","period":"background"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"imo-biofouling","title":"IMO 生物污损管理与水下清洗指引","originalTitle":"Biofouling / Guidance on in-water cleaning of ships’ biofouling","authors":"国际海事组织（IMO）","institution":"IMO","date":"2025-04（相关会议；网页更新日期未核实）","firstOnline":"未核实","type":"国际组织资料","region":"国际","language":"英文","category":"标准与产业","tags":["生物污损","水下清洗","涂层兼容性","法规"],"doi":"","patent":"","documentNumber":"MEPC.1/Circ.918","url":"https://www.imo.org/en/ourwork/environment/pages/biofouling.aspx","summary":"介绍生物污损管理、船舶水下清洗指引，以及约束性框架的制定工作。","evidence":"此前 IMO 资料说明 MEPC 83 批准清洗指引，并启动约束性框架制定；当前进度待重新查询官方文件。","maturity":"行业管理与指引；制定中的框架不等于已生效法规。","relevance":"影响清洗机器人与涂层兼容性、废物控制和作业记录。","limitation":"本版未复核最新法规状态；该项为窗口外高相关资料。","period":"background"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"damen-ambpr","title":"Damen 船厂接收五台 AMBPR 机器人","originalTitle":"Damen Shiprepair Dunkerque takes delivery of Autonomous Mobile Blast & Paint Robots","authors":"Damen","institution":"Damen Shiprepair Dunkerque","date":"2025-02","firstOnline":"未核实","type":"船厂／厂商资料","region":"法国","language":"英文","category":"标准与产业","tags":["现场部署","喷砂","喷涂","清洗"],"doi":"","patent":"","url":"https://www.damen.com/services/shiprepair/projects/dsdu-takes-delivery-of-five-ambpr-robots","summary":"船厂披露接收五台移动式喷砂与喷涂机器人，利用可更换作业头覆盖船体整修流程。","evidence":"页面此前披露喷涂速度可达 100 平方米/小时。厂商资料，未经独立验证。","maturity":"已披露船厂交付；长期运行表现未核实。","relevance":"提供清洗、表面处理和喷涂一体化部署案例。","limitation":"厂商资料，未经独立验证。发布时间在回溯窗口之前，单列高相关案例。","period":"background"},{"verification":"来源待复核","addedAt":"2026-12-13","id":"japan-climber","title":"气动与永磁吸附船体爬壁机器人","originalTitle":"Ship Hull Wall-Climbing Robot Utilizing Pneumatic Pressure and Permanent Magnets","authors":"Akihito Matsubasa、Toshiki Arakawa、Haruka Kiya、Ryunoshin Hida、Hajime Kimura","institution":"未核实","date":"2025-07-31（平台上线）","firstOnline":"未核实","type":"同行评审研究","region":"日本","language":"日文／英文摘要","category":"机器人与自动化","tags":["气动驱动","永磁吸附","越障","船体分段"],"doi":"10.2534/jjasnaoe.41.113","patent":"","url":"https://www.jstage.jst.go.jp/article/jjasnaoe/41/0/41_113/_article/-char/en","summary":"结合气动缸驱动与永磁吸附，面向船体壁面维护和检查辅助作业。","evidence":"此前摘要报告垂直爬行 1.8 米/分钟、转向 150 度/分钟，并有船体分段钢壁实验。","maturity":"实验室及船体分段实验；天花板行走受结构柔性影响。","relevance":"为涂装、检查机器人提供附着与移动机构参考。","limitation":"尚不据此认定已完成喷涂作业集成；本版未复核全文。","period":"background"}],"runs":[{"time":"2026-12-15T18:08:53+08:00","trigger":"seed","sources":[{"time":"2026-12-15T18:08:27+08:00","name":"Crossref · 船舶防污","checked":15,"matched":9,"added":0,"status":"ok"},{"time":"2026-12-15T18:08:30+08:00","name":"Crossref · 船体喷涂","checked":15,"matched":1,"added":0,"status":"ok"},{"time":"2026-12-15T18:08:33+08:00","name":"Crossref · 船舶防腐","checked":15,"matched":7,"added":0,"status":"ok"},{"time":"2026-12-15T18:08:35+08:00","name":"OpenAlex · 海洋防污","checked":20,"matched":18,"added":0,"status":"ok"},{"time":"2026-12-15T18:08:38+08:00","name":"Crossref · 冲砂机器人","checked":20,"matched":3,"added":1,"status":"ok"},{"time":"2026-12-15T18:08:41+08:00","name":"Crossref · 少飞漆喷涂","checked":20,"matched":6,"added":4,"status":"ok"},{"time":"2026-12-15T18:08:45+08:00","name":"Crossref · 在线测厚","checked":20,"matched":2,"added":2,"status":"ok"},{"time":"2026-12-15T18:08:48+08:00","name":"Crossref · 清洁度与粗糙度","checked":20,"matched":2,"added":1,"status":"ok"},{"time":"2026-12-15T18:08:50+08:00","name":"Crossref · 曲面喷涂","checked":20,"matched":8,"added":6,"status":"ok"},{"time":"2026-12-15T18:08:53+08:00","name":"Crossref · 回收与控尘","checked":20,"matched":4,"added":3,"status":"ok"}],"ids":["cross-10.3390/jcs9080453","cross-10.56131/pstp.2026.30.1.465","cross-10.2351/7.0001692","cross-10.17277/jamt-2026-11-01-057-068","cross-10.1109/ciop70680.2026.11778157","cross-10.58286/33022","cross-10.1007/978-981-95-8232-7_48","cross-10.12913/22998624/211615","cross-10.1117/12.3086882","cross-10.1177/09544054261465789","cross-10.12677/airr.2026.154101","cross-10.1007/978-981-92-2440-1_20","cross-10.2139/ssrn.6740739","cross-10.32604/cmc.2026.077651","cross-10.36629/2686-9896-2025-1-248-249","cross-10.30880/ijie.2026.18.02.015","cross-10.4236/odem.2025.133010"],"status":"ok","cross":17,"revised":[]},{"time":"2026-12-15T10:27:19+08:00","status":"ok","sources":[{"name":"工业和信息化部 · 网页核对","checked":1,"matched":1,"added":1,"status":"ok","time":"2026-12-15T10:27:19+08:00"},{"name":"船舶工程 · 网页核对","checked":1,"matched":1,"added":1,"status":"ok","time":"2026-12-15T10:27:19+08:00"},{"name":"IOP 会议论文集 · 网页核对","checked":1,"matched":1,"added":1,"status":"ok","time":"2026-12-15T10:27:19+08:00"},{"name":"中国腐蚀与防护学报 · 网页核对","checked":1,"matched":1,"added":1,"status":"ok","time":"2026-12-15T10:27:19+08:00"}],"ids":["miit-ship-block-coating-2026-4632-4633","hull-robots-review-li-2026","iop-2026-1585-012038-hull-primer","jcscp-2026-001-epoxy-mos2"],"revised":[]},{"time":"2026-12-14T19:13:57+08:00","status":"ok","sources":[{"name":"Crossref · 防污","checked":15,"matched":9,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"Crossref · 自动化","checked":15,"matched":1,"added":0,"status":"ok","time":"2026-12-14T19:13:50+08:00"},{"name":"Crossref · 防腐","checked":15,"matched":7,"added":0,"status":"ok","time":"2026-12-14T19:13:54+08:00"},{"name":"OpenAlex · 海洋涂层","checked":20,"matched":18,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"MDPI · JMSE","checked":100,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"IMO · MEPC","checked":3,"matched":2,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"IMO · PPR","checked":3,"matched":3,"added":0,"status":"ok","time":"2026-12-14T19:13:49+08:00"},{"name":"CCS 中国船级社","checked":23,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"DNV","checked":20,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"ABS","checked":25,"matched":1,"added":0,"status":"ok","time":"2026-12-14T19:13:45+08:00"},{"name":"Coatings World","checked":10,"matched":5,"added":0,"status":"ok","time":"2026-12-14T19:13:46+08:00"},{"name":"新闻 · 国际厂商","checked":100,"matched":8,"added":0,"status":"ok","time":"2026-12-14T19:13:46+08:00"},{"name":"新闻 · 国内船厂","checked":7,"matched":2,"added":2,"status":"ok","time":"2026-12-14T19:13:48+08:00"},{"name":"新闻 · 船级社","checked":41,"matched":2,"added":0,"status":"ok","time":"2026-12-14T19:13:49+08:00"},{"name":"新闻 · 专利","checked":2,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:13:51+08:00"},{"name":"PatentsView · 美国专利","checked":0,"matched":0,"added":0,"status":"off","time":"2026-12-14T19:13:46+08:00","error":"需要专利接口密钥"}],"ids":["feed-d5a7d268e045c55bab","feed-0829426a4c1114c613"],"revised":[]},{"time":"2026-12-14T19:02:21+08:00","status":"partial","sources":[{"name":"Crossref · 防污","checked":15,"matched":9,"added":9,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"Crossref · 自动化","checked":15,"matched":1,"added":0,"status":"ok","time":"2026-12-14T19:02:13+08:00"},{"name":"Crossref · 防腐","checked":15,"matched":7,"added":3,"status":"ok","time":"2026-12-14T19:02:17+08:00"},{"name":"OpenAlex · 海洋涂层","checked":20,"matched":18,"added":11,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"MDPI · JMSE","checked":100,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"IMO · MEPC","checked":3,"matched":2,"added":1,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"IMO · PPR","checked":3,"matched":3,"added":2,"status":"ok","time":"2026-12-14T19:02:11+08:00"},{"name":"CCS 中国船级社","checked":23,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"DNV","checked":20,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"ABS","checked":25,"matched":1,"added":1,"status":"ok","time":"2026-12-14T19:02:07+08:00"},{"name":"Coatings World","checked":10,"matched":5,"added":3,"status":"ok","time":"2026-12-14T19:02:08+08:00"},{"name":"新闻 · 国际厂商","checked":100,"matched":8,"added":4,"status":"ok","time":"2026-12-14T19:02:08+08:00"},{"name":"新闻 · 国内船厂","checked":0,"matched":0,"added":0,"status":"failed","time":"2026-12-14T19:02:10+08:00","error":"HTTP 429"},{"name":"新闻 · 船级社","checked":41,"matched":2,"added":2,"status":"ok","time":"2026-12-14T19:02:12+08:00"},{"name":"新闻 · 专利","checked":2,"matched":0,"added":0,"status":"ok","time":"2026-12-14T19:02:14+08:00"},{"name":"PatentsView · 美国专利","checked":0,"matched":0,"added":0,"status":"off","time":"2026-12-14T19:02:08+08:00","error":"需要专利接口密钥"}],"ids":["feed-f560f72f82c7e73d46","feed-e43953692906ab81cd","feed-15ae1dc189955e8d0f","feed-3a5b1eef53c3f76979","feed-39f5b278339746de06","feed-acd15bbdfa4a403feb","feed-6abb6f844642d402dc","feed-5303fa95a7ed8316a5","feed-91034457251bd4a525","feed-546885de693f4fadb0","feed-e4e8cf194e4a14365a","feed-6631d6b8dab8f3cc04","feed-0104e3c7fb313b9609","feed-57698cbc1c7666ee41","feed-7441e76ca7a281c754","feed-d6d75d4303b3ff1f51","feed-3f4cd8b9917538a25c","feed-4f997c92469424e95d","feed-80b00708853236e81c","feed-ed87ff6acc21e34cd6","feed-03f7543542c02a2f55","feed-4b6ce497482b570616","feed-e42239f04bdf1d36b5","feed-d6e36ca12e33de9fad","feed-15e0b785792ba79ece","feed-742b7d06e547c3595c","feed-ede795778f7bce04a8","feed-c59fe802533bf2a4e2","feed-59430912c62f565b6c","feed-5ad0acdb4638617019","feed-6408d9bce184839f3d","feed-985d3ecff9fe04778e","feed-52368c8381b3181130","feed-0d51534c6b51a3eeef","feed-d577081550a35d2d45","feed-85d340716f743ba091"],"revised":[]}],"releases":[{"date":"2026-12-15","added":["miit-ship-block-coating-2026-4632-4633","hull-robots-review-li-2026","iop-2026-1585-012038-hull-primer","jcscp-2026-001-epoxy-mos2"],"revised":[]},{"date":"2026-12-14","added":["micron","apc","mepc84","ppr13"],"revised":["waterborne-zinc","outer-panel-robot","hull-trajectory","paint-vision","imo-biofouling","japan-climber"]}],"revision":"20261215-31"}</script>
+<script>
+'use strict';
+const token='';
+// Office Open XML stored in an uncompressed ZIP. Plain string cells never execute user input.
+const xml=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+function zip(files,mime){
+ const enc=new TextEncoder(),chunks=[],directory=[];
+ let pos=0,sz=0;
+ const bytes=(...a)=>Uint8Array.from(a.flatMap(([n,k])=>Array.from({length:k},(_,j)=>(n>>>(j*8))&255)));
+ const crcMap=Array.from({length:256},(_,v)=>{for(let i=0;i<8;i++)v=v&1?(v>>>1)^0xedb88320:v>>>1;return v});
+ for(const [file,content] of Object.entries(files)){
+   const name=enc.encode(file),data=enc.encode(content);
+   let crc=-1; for(let n of data)crc=crcMap[(crc^n)&255]^(crc>>>8);
+   const fields=[[20,2],[0,2],[0,2],[0,2],[33,2],[~crc,4],[data.length,4],[data.length,4],[name.length,2],[0,2]];
+   const head=bytes([0x04034b50,4],...fields);
+   const record=bytes([0x02014b50,4],[20,2],...fields,[0,2],[0,2],[0,2],[0,4],[pos,4]);
+   directory.push(record,name);sz+=record.length+name.length;
+   chunks.push(head,name,data);pos+=head.length+name.length+data.length;
+ }
+ const count=directory.length/2;
+ return new Blob([...chunks,...directory,bytes([0x06054b50,4],[0,4],[count,2],[count,2],[sz,4],[pos,4],[0,2])],{type:mime});
+}
+function office(kind,rows){
+ const word=kind==='docx',main=word?'word/document.xml':'xl/workbook.xml',ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',prefix='application/vnd.openxmlformats-officedocument.',family=word?'wordprocessingml':'spreadsheetml',files={};
+ const xmlHead='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const types=(file,type)=>'<Override PartName="/'+file+'" ContentType="'+prefix+family+'.'+type+'+xml"/>';
+ files['[Content_Types].xml']=xmlHead+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+types(main,word?'document.main':'sheet.main')+(word?'':types('xl/worksheets/sheet1.xml','worksheet'))+'</Types>';
+ const refs=(target,type)=>xmlHead+'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+target+'"/></Relationships>';
+ files['_rels/.rels']=refs(main,'officeDocument');
+ if(word){
+   const links=[];
+   const content=rows.map(([tag,v])=>{
+    let inside;
+    if(tag==='url'&&validURL(v)){
+     const id='link'+(links.length+1);
+     links.push('<Relationship Id="'+id+'" Type="'+rel+'/hyperlink" Target="'+xml(validURL(v))+'" TargetMode="External"/>');
+     inside='<w:hyperlink r:id="'+id+'"><w:r><w:rPr><w:color w:val="007873"/><w:sz w:val="19"/><w:u w:val="single"/></w:rPr><w:t>查看来源 · '+xml(new URL(v).hostname)+'</w:t></w:r></w:hyperlink>';
+    }else{
+     inside='<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:eastAsia="Microsoft YaHei"/>'+(tag==='h'||tag==='title'?'<w:b/>':'')+'<w:color w:val="'+(tag==='h'?'006F70':tag==='meta'?'527183':'143344')+'"/><w:sz w:val="'+(tag==='title'?36:tag==='h'?27:tag==='meta'?18:21)+'"/></w:rPr><w:t xml:space="preserve">'+xml(v)+'</w:t></w:r>';
+    }
+    return '<w:p><w:pPr>'+(tag==='h'||tag==='meta'?'<w:keepNext/>':'')+'<w:spacing w:before="'+(tag==='h'?260:55)+'" w:after="95" w:line="330" w:lineRule="auto"/></w:pPr>'+inside+'</w:p>';
+   }).join('');
+   files['word/_rels/document.xml.rels']=xmlHead+'<Relationships xmlns="'+ns+'package/2006/relationships">'+links.join('')+'</Relationships>';
+   files[main]=xmlHead+'<w:document xmlns:w="'+ns+'wordprocessingml/2006/main" xmlns:r="'+rel+'"><w:body>'+content+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:bottom="1080" w:left="1150" w:right="1150"/></w:sectPr></w:body></w:document>';
+ }else{
+  files[main]=xmlHead+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+rel+'"><sheets><sheet name="涂装情报" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  files['xl/_rels/workbook.xml.rels']=refs('worksheets/sheet1.xml','worksheet');
+  files['xl/worksheets/sheet1.xml']=xmlHead+'<worksheet xmlns="'+ns+'spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>'+rows[0].map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(i===0||i>10?54:21)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+rows[0].length)+rows.length+'"/></worksheet>';
+ }
+ return zip(files,prefix+family+(word?'.document':'.sheet'));
+}
+const $=id=>document.getElementById(id), esc=xml, initial=JSON.parse($('data').textContent), local=!!token&&location.protocol==='http:';
+const key='marine.v2.', topics=['涂装材料','表面处理','涂装工艺','智能装备','质量检测','船舶部位','环保法规','产业应用'];
+let memory=false;
+function read(k,f){try{return JSON.parse(localStorage.getItem(key+k)??'null')??f}catch{memory=true;return f}}
+function keep(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{memory=true;toast('浏览器未保存数据，请导出备份')}}
+function validURL(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+const external=(url,title,cl='')=>validURL(url)?'<a class="'+cl+'" href="'+esc(validURL(url))+'" rel="noreferrer noopener" target="_blank">'+esc(title)+ic('external',14)+'</a>':'';
+const paths={
+ home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ book:'M4 4v16 M8 4v16 M12 5v15 M16 4l5 15',
+ firm:'M3 21h18 M5 20V4l9-2v18 M14 10l5 1v9 M9 7h1m-1 4h1m-1 4h1',
+ file:'M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6m-6 4h4',
+ star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',
+ feeds:'M4 11a9 9 0 019 9 M4 4a16 16 0 0116 16 M5 18a1 1 0 100 2 1 1 0 100-2',
+ refresh:'M20 9A8 8 0 105 17 M20 4v5h-5 M4 15a8 8 0 0015 2 M4 20v-5h5',
+ search:'M18 10a7.5 7.5 0 11-15 0 7.5 7.5 0 1115 0 M16 16l5 5',
+ close:'M6 6l12 12 M6 18L18 6',arrow:'M4 12h16m-6-6 6 6-6 6',
+ next:'M9 6l6 6-6 6',external:'M13 4h7v7m0-7-9 9 M9 5H4v15h15v-5',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',up:'M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5',
+ check:'M4 12l5 5L20 6',spark:'M10 3Q9 11 2 12Q9 13 10 21Q11 13 18 12Q11 11 10 3Z M19 2v6m-3-3h6',
+ plus:'M5 12h14M12 5v14',menu:'M4 6h16M4 12h16M4 18h16',
+ ship:'M2 12l10-4 10 4-3 6-7-2-7 2z M6 10V5h12v5M12 3v2m0 3v8M3 21l4-1 5 1 5-1 4 1',
+ copy:'M9 9h12v12H9z M15 6V3H3v12h3',time:'M21 12a9 9 0 11-18 0 9 9 0 0118 0 M12 7v5l3 2',
+ info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0 M12 11v5m0-9v.4',filter:'M3 6h18M6 12h12M9 18h6',
+ layer:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ drop:'M12 2C9 7 5 10 5 14a7 7 0 1014 0C19 10 15 7 12 2Z M9 14q0 2 2 3',
+ bot:'M4 8h16v11H4zM12 8V4m-2 0h4M8 12v2m8-2v2M2 12v3m20-3v3M9 19v2m6-2v2',
+ shield:'M12 2L4 5v7q0 6 8 10 8-4 8-10V5zM8 11l3 3 5-5',
+ cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2'
+};
+function ic(k,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
+const btn=(act,label,icon='',val='',cls='')=>'<button type="button" class="btn '+cls+'" data-a="'+act+'" data-v="'+esc(val)+'">'+(icon?ic(icon,17):'')+esc(label)+'</button>';
+const bare=(act,label,icon,val='',cls='')=>'<button type="button" class="bare '+cls+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" data-a="'+act+'" data-v="'+esc(val)+'">'+ic(icon)+'</button>';
+const option=(id,list,v)=>'<select id="'+id+'" aria-label="'+esc(list[0][1])+'">'+list.map(([k,n])=>'<option value="'+esc(k)+'" '+(k==v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
+const choices=(id,all,vals,v)=>option(id,[['',all],...vals.map(a=>[a,a])],v);
+let timer=0;
+function toast(s){const box=$('flash');($('dlg').open?$('dlg'):document.body).append(box);box.textContent=s;box.classList.add('active');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('active'),3700)}
+function day(offset=0,end){return new Date((end?Date.parse(end+'T00:00:00Z'):Date.now()+28800000)+86400000*offset).toISOString().slice(0,10)}
+const short=t=>(t||'').slice(0,16).replace('T',' '),dayOf=r=>/^\d{4}-\d\d-\d\d/.test(r.date)?r.date.slice(0,10):'',recent=r=>[r.addedAt,r.revisedAt||''].sort().pop();
+const profiles=[
+ ['佐敦','Jotun','jotun.com','船体性能与防污'],['海虹老人','Hempel','hempel.com','硅基污损释放'],['阿克苏诺贝尔','AkzoNobel|international paint','akzonobel.com','防污与重防腐'],['PPG','PPG','ppg.com','船舶防护涂层'],['中涂化工','Chugoku|中涂化工','cmp.co.jp','船底防污体系'],['立邦','Nippon Paint','nipponpaint-marine.com','船舶涂料与渠道'],['Damen','Damen','damen.com','船厂自动化'],['APC','Advanced Polymer Coatings','adv-polymer.com','化学品船储舱衬里'],['Neptune Robotics','Neptune Robotics','neptunerobotics.com','水下清洗与检测'],['海隆','Hilong','hilonggroup.com','海洋防腐材料'],['中国船舶','中国船舶集团|江南造船|CSSC','cssc.net.cn','船厂施工与装备'],['中远海运重工','COSCO SHIPPING Heavy Industry','coscoshipping.com','修造船与绿色改造']];
+const fieldsFor=r=>{
+ if(r.fields?.length)return r.fields;
+ const s=[r.title,r.originalTitle,...(r.tags||[])].join(' ').toLowerCase(),f=[];
+ for(const [i,re] of [/涂料|涂层|防污|防腐|coating|antifoul|epoxy|paint|hydrogel|corrosion/,/水射流|清洗|除锈|喷砂|除漆|预处理|cleaning|stripping|blasting|pretreatment/,/喷涂|工艺|固化|curing|spray|repair|recoating|painting/,/自动化|机器人|robot|autonom|视觉|路径|trajectory/,/检测|膜厚|缺陷|评价|测试|传感|inspect|reliability|evaluation|testing|damage|adhesion/,/船体|压载|外板|货舱|船舱|hull|ballast|tank|deck|yacht/,/法规|毒性|环保|排放|标准|污损|指引|mepc|ppr |toxic|regulat|guideline|biofouling|biocide|standard/,/交付|发布|项目|船厂|合作|专利|patent|product|launch|partners|project|supply|sign mou/].entries())if(re.test(s))f.push(topics[i]);
+ if(r.company&&!f.includes(topics[7]))f.push(topics[7]);
+ return f.length?f:[topics[0]];
+};
+let reviews=read('reviews',{});
+let state=initial,custom=read('mine',[]),stars=new Set(read('stars',[])),follow=new Set(read('follow',['佐敦','海虹老人','阿克苏诺贝尔'])),extras=read('companies',[]);
+const cacheName='cache31.'+initial.revision;
+if(!local&&!initial.snapshot){
+ const other=read(cacheName,null);
+ if(other?.revision===initial.revision&&other.updatedAt>=initial.updatedAt&&Array.isArray(other.records)&&Array.isArray(other.runs)&&other.records.length>=initial.records.length)state=other;
+}
+const registry=()=>profiles.concat(extras.map(x=>[x,x,'','自定义追踪']));
+function prep(r){
+ const all=[r.title,r.originalTitle,r.institution,r.company,r.summary].join(' ').toLowerCase();
+ const firms=registry().filter(([name,alias])=>[name,...alias.split('|')].some(a=>all.includes(a.toLowerCase()))).map(x=>x[0]);
+ if(r.company&&!firms.includes(r.company))firms.push(r.company);
+ const fields=fieldsFor(r),text=[...Object.values(r).flat(),...fields,...firms].join(' ');
+ return {...r,fields,firms,search:normalize(text.includes('密度泛函')?text.replace(/\bdft\b/gi,'密度泛函理论'):text)};
+}
+function normalize(s){return s.toLowerCase().replace(/冲砂|喷砂|grit[ -]blasting|abrasive[ -]blasting|sand[ -]?blasting/g,'喷砂').replace(/[－–—]/g,'-').replace(/％/g,'%').replace(/(\d)\s+(mm|mpa|μm|µm|m²|%)/g,'$1$2').replace(/μ|µ/g,'u').replace(/干膜厚度|干膜厚|\bdft\b/g,'膜厚').replace(/\s+/g,' ').trim()}
+let allRecords,crossRecords,records,chosen='',busy=false,current='home',pageNo=1,focusFeed='pick',company='',followOnly=false;
+const clear=()=>({scope:'',q:'',topic:'',grade:'',stage:'',org:'',type:'',region:'',period:'',sort:'added'});
+let filters=clear(),searchTimer;
+function hydrate(){
+ const ids=new Set(state.records.map(r=>r.id));
+ records=[...custom.filter(r=>!ids.has(r.id)),...state.records].map(r=>prep({...r,...(Object.hasOwn(reviews,r.id)?reviews[r.id]:{})}));
+ records.sort((a,b)=>recent(b).localeCompare(recent(a))||dayOf(b).localeCompare(dayOf(a)));
+ allRecords=records;
+ crossRecords=allRecords.filter(r=>r.stream==='cross');
+ records=allRecords.filter(r=>r.stream!=='cross');
+}
+hydrate();
+let legacy=read('legacy',false);
+if(!legacy){
+ try{for(const id of JSON.parse(localStorage.getItem('marine-coating:web-favorites:v1')||'[]'))if(records.some(r=>r.id===id))stars.add(id);keep('stars',[...stars]);keep('legacy',true)}catch{}
+}
+const get=id=>allRecords.find(r=>r.id===id), unique=arr=>[...new Set(arr.filter(Boolean))], firms=()=>unique([...registry().map(c=>c[0]),...records.flatMap(r=>r.firms)]);
+const pages={home:['情报总览','home','总览'],library:['技术资料库','book','资料库'],firms:['企业追踪','firm','企业'],reports:['报告中心','file','报告'],saved:['我的收藏','star','收藏'],sources:['更新设置','feeds','来源']};
+const stats=run=>{const a=run?.sources||[];return [a.filter(l=>l.status==='ok').length,a.filter(l=>l.status==='failed').length,a.filter(l=>l.status==='off').length]};
+function shell(){
+ const run=state.runs[0],s=stats(run);
+ const nav=(k,m=false)=>'<button data-a="nav" data-v="'+k+'" '+(current===k?'class="active" aria-current="page"':'')+'>'+ic(pages[k][1],m?20:18)+esc(pages[k][m?2:0])+(!m&&k==='saved'?'<small>'+allRecords.filter(x=>stars.has(x.id)).length+'</small>':'')+'</button>';
+ $('side').innerHTML='<div class="brand"><i>'+ic('ship',28)+'</i><div>船舶涂装研报3.2<small>MARINE COATINGS</small></div></div><div class="navtitle">研究工作台</div><nav>'+Object.keys(pages).slice(0,5).map(k=>nav(k)).join('')+'</nav><div class="navtitle">资料管理</div><nav>'+nav('sources')+'</nav><div class="below">'+btn('manual','收录资料','plus','','outline wide')+'<button data-a="help">'+ic('info',16)+'使用帮助<span>3.2</span></button></div>';
+ $('mobile').innerHTML=Object.keys(pages).filter(k=>k!=='sources').map(k=>nav(k,true)).join('');
+ $('top').innerHTML='<div class="where"><span>研究工作台</span>'+ic('next',14)+'<b>'+pages[current][0]+'</b></div><button class="mobileBrand" data-a="nav" data-v="home">'+ic('ship',23)+'船舶涂装研报3.2</button><div class="actions"><button class="syncstatus" data-a="nav" data-v="sources"><i class="dot '+(device?.failed.length?'warn':'')+'"></i>'+(device?.failed.length?device.failed.length+' 组未完成':'更新设置')+'<span>'+esc(device?short(device.time):'查看来源')+'</span></button>'+bare('manual','收录资料','plus','','pocket')+btn('sync',!onlineEdition?'查看来源':busy?'同步中…':'同步资料','refresh','','primary'+(busy?' busy':''))+'</div>';
+}
+const chip=(s,cl='')=>'<span class="chip '+cl+'">'+esc(s)+'</span>';
+function heading(title,desc,extra=''){return '<div class="heading"><div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="actions">'+extra+'</div></div>'}
+function search(id,q='',ph='搜索涂层、设备、公司、DOI 或技术参数…'){return '<div class="search">'+ic('search',19)+'<input aria-label="搜索资料" type="search" id="'+id+'" value="'+esc(q)+'" placeholder="'+esc(ph)+'">'+(id==='quick'?'<button type="button" aria-label="搜索" class="submitSearch" data-a="quick">搜索</button>':'')+'</div>'}
+function empty(s='没有匹配的资料',hint='换个关键词或清除条件再试。',controls=''){return '<div class="empty">'+ic('search',25)+'<strong>'+esc(s)+'</strong><p>'+esc(hint)+'</p>'+controls+'</div>'}
+function card(r){
+ const id=esc(r.id),saved=stars.has(r.id),i=topics.indexOf(r.fields[0]);
+ const text=filters.q&&['library','saved'].includes(current)&&r.evidence&&normalize(r.evidence).includes(normalize(filters.q))?r.evidence:r.summary;
+ const date=dayOf(r)||r.date;
+ return '<article class="card'+(r.stream==='cross'?' crosscard':'')+'"><div class="sym t'+i+'">'+ic(['drop','layer','layer','bot','shield','ship','shield','firm'][i]||'book',21)+'</div><div class="body"><div class="meta"><button data-a="topic" data-v="'+esc(r.fields[0])+'" class="field">'+esc(r.fields[0])+'</button><span>'+esc(r.source)+'</span><time>'+esc(date)+'</time>'+(r.analysis?'<em>'+ic('spark',13)+' AI 研读</em>':'')+'</div><button class="title" data-a="detail" data-v="'+id+'">'+esc(r.title)+'</button><p>'+esc(text||r.originalTitle)+'</p><div class="marks">' +(r.stream==='cross'?chip('跨行业 · '+r.sector,'crossbadge'):'')+chip(r.grade,/线索|待复核|厂商/.test(r.grade)?'amber':'mint')+chip(r.stage)+r.firms.slice(0,1).map(n=>chip(n)).join('')+(r.revisedAt?chip('修订 '+r.revisedAt):'')+'</div></div>'+bare('save',saved?'取消收藏':'收藏','star',r.id,saved?'marked':'')+'</article>';
+}
+function section(title,extra='',cl=''){return '<div class="section '+cl+'"><h2>'+title+'</h2>'+extra+'</div>'}
+function quality(r){return (r.analysis?10:0)+({'原文已核':3,'摘要已核':2,'报道已核':1}[r.grade]||0)}
+function crossRank(a,b){return quality(b)-quality(a)||(b.date||'').localeCompare(a.date||'')}
+function home(){
+ const latest=state.runs[0],last=state.updatedAt.slice(0,10),today=records.filter(r=>r.addedAt===last),selected=records.filter(x=>x.analysis);
+ const groups=topics.map(t=>[t,records.filter(r=>r.fields.includes(t)).length]).sort((a,b)=>b[1]-a[1]);
+ const data=[['船舶资料',records.length,'library'],['船舶日增',today.length,'day'],['AI 研读',selected.length,'notes'],['关注企业',follow.size,'firms']];
+ const best=[...selected].sort((a,b)=>dayOf(b).localeCompare(dayOf(a)));
+ const subset=focusFeed==='cross'?[...crossRecords].sort(crossRank):focusFeed==='pick'?best:focusFeed==='following'?records.filter(r=>r.firms.some(n=>follow.has(n))):records;
+ const panels=[['pick','精选研读'],['cross','跨行业'],['all','最新收录'],['following','我的关注']];
+ const bar='<div class="tabbar">'+panels.map(([k,n])=>btn('feed',n,'',k,k===focusFeed?'on':'')).join('')+'</div>';
+ return (device&&latest.status==='failed'?'<div class="notice">本轮云端采集未完成，保留上次可用资料。</div>':'')+'<section class="hero"><div class="drawing">'+$('ship').innerHTML+'</div><div class="super">'+ic('cal',15)+' 资料快照　'+esc(last.replaceAll('-','.'))+'　 /　'+(onlineEdition?'云端版':isSample?'试读版':'离线版')+'</div><h1>船舶涂装技术情报</h1><div class="numbers">'+data.map(([n,v,k])=>'<button data-a="metric" data-v="'+k+'"><strong>'+v+'</strong>'+n+'</button>').join('')+'</div></section>'+updateStrip()+batchButton()+
+ '<div class="grid"><div class="col">'+search('quick')+'<section class="panel">'+section('情报动态',bar)+'<div class="cards">' +(focusFeed==='cross'?'<div class="crossNote"><b>跨行业 '+crossRecords.length+' 条</b>　含 '+crossRecords.filter(r=>r.analysis).length+' 条迁移评估。仅供选题，不计入船舶进展。<div class="actions">'+btn('crossAll','查看全部','arrow','','link')+btn('crossReport','生成跨行业专题','file','','link')+'</div></div>':'')+(subset.slice(0,6).map(card).join('')||empty('暂无关注企业的资料','可去企业追踪管理关注列表。'))+'</div><div class="center">'+btn('more',focusFeed==='cross'?'查看全部跨行业线索':'查看全部资料','arrow','','link')+'</div></section></div><div class="col secondary">'+
+ '<section class="panel">'+section('技术领域','<small>可多选归类</small>')+'<div class="bars">'+groups.map(([n,v])=>'<button data-a="topic" data-v="'+n+'"><span>'+n+'</span><i><b style="width:'+Math.round(100*v/Math.max(1,groups[0][1]))+'%"></b></i><strong>'+v+'</strong></button>').join('')+'</div></section>'+
+ '<section class="panel">'+section('关注企业',btn('nav','全部','next','firms','link'))+'<div class="companies">'+[...follow].slice(0,5).map(c=>'<button data-a="company" data-v="'+esc(c)+'"><i>'+esc(c.slice(0,1))+'</i><b>'+esc(c)+'</b><span>'+records.filter(r=>r.firms.includes(c)).length+' 条</span>'+ic('next',14)+'</button>').join('')+(!follow.size?'<p>去企业追踪添加关注</p>':'')+'</div></section></div></div>';
+}
+function selectedRecords(){
+ const f=filters,words=normalize(f.q).split(' ');
+ const list=(f.scope==='cross'?crossRecords:f.scope==='both'||(current==='saved'&&!f.scope)?allRecords:records).filter(r=>(current!=='saved'||stars.has(r.id))&&words.every(w=>r.search.includes(w))&&(!f.topic||r.fields.includes(f.topic))&&(!f.org||r.firms.includes(f.org))&&['stage','grade','type','region'].every(k=>!f[k]||r[k]===f[k])&&(!f.period||(f.period==='newest'?lastBatch().ids.includes(r.id):f.period==='AI'?r.analysis:f.period==='day'?r.addedAt===state.updatedAt.slice(0,10):f.period==='change'?r.revisedAt:f.period==='lead'?/待复核|线索/.test(r.grade):f.period==='following'?r.firms.some(n=>follow.has(n)):dayOf(r)>=day(1-Number(f.period))&&dayOf(r)<=day())));
+ return f.sort==='date'?list.sort((a,b)=>dayOf(b).localeCompare(dayOf(a))):list;
+}
+function paged(arr){
+ const total=Math.ceil(arr.length/12);pageNo=Math.min(Math.max(1,pageNo),total||1);
+ return arr.slice(12*(pageNo-1),12*pageNo).map(card).join('')+(total>1?'<div class="pager">'+(pageNo>1?btn('page','上一页','',pageNo-1,'outline'):'')+'<span>'+pageNo+' / '+total+'</span>'+(pageNo<total?btn('page','下一页','',pageNo+1,'outline'):'')+'</div>':'')
+}
+function library(){
+ const f=filters,saved=current==='saved';
+ const selects=option('f-scope',[['',saved?'全部收藏':'船舶资料'],['cross','跨行业候选'],[saved?'ship':'both',saved?'船舶资料':'合并查找']],f.scope)+['type','region','grade','stage'].map((k,i)=>choices('f-'+k,['所有类型','所有地区','证据等级','成熟阶段'][i],unique(allRecords.map(r=>r[k])),f[k])).join('')+choices('f-org','所有企业',firms(),f.org)+ option('f-period',[['','全部范围'],['newest','最近一批候选'],['day','快照当日入库'],['7','近 7 天来源日期'],['30','近 30 天来源日期'],['365','近一年来源日期'],['AI','有 AI 研读'],['change','修订过的资料'],['lead','待复核线索'],['following','关注企业']],f.period);
+ return heading(saved?'我的收藏':'技术资料库',saved?'收藏保存在当前浏览器。可通过备份迁移至其他设备。':'可切换船舶资料、跨行业候选或合并查找。搜索“冲砂”也可命中“喷砂”。',btn('exportList','导出 Excel','download','xlsx','outline')+btn('exportList','CSV','','csv','outline'))+
+ '<section class="panel tools">'+search('query',f.q)+'<div class="filters">'+['',...topics].map(t=>btn('topicHere',t||'全部领域','',t,f.topic===t?'on':'')).join('')+'</div><div class="selectors">'+selects+'</div></section><section class="panel"><div class="section"><b id="count"></b><div class="actions">'+btn('reset','清除筛选','','','link')+option('f-sort',[['added','收录 / 修订优先'],['date','来源日期优先']],f.sort)+'</div></div><div id="result"></div></section>';
+}
+function results(){
+ if(!$('result'))return;
+ const list=selectedRecords();$('count').textContent=list.length+' 条资料';
+ $('result').innerHTML=list.length?paged(list):current==='saved'&&!stars.size?empty('还没有收藏','点击资料右上角的书签即可收藏。',btn('nav','去资料库','arrow','library','link')):empty('没有匹配资料','可调整范围或关键词。',btn('reset','清除筛选','','','outline'));
+}
+function companies(){
+ const names=firms().filter(n=>!followOnly||follow.has(n));
+ const list=records.filter(r=>r.firms.length&&(company?r.firms.includes(company):r.firms.some(n=>names.includes(n))));
+ const org=registry().find(v=>v[0]===company);
+ return heading('企业追踪','关注感兴趣的企业，集中查看技术发布、船厂应用与合作线索。',btn('addOrg','添加企业','plus','','outline'))+
+ '<div class="columns"><section class="panel orglist">'+section('企业名录',btn('watchOnly',followOnly?'显示全部':'只看关注','','','link'))+
+ '<div class="orgs">'+['',...names].map(n=>'<button class="'+(company===n?'checked':'')+'" data-a="choose" data-v="'+esc(n)+'"><span>'+esc(n||'全部企业')+(follow.has(n)?ic('star',13):'')+'</span><small>'+records.filter(r=>r.firms.length&&(n?r.firms.includes(n):r.firms.some(f=>names.includes(f)))).length+'</small></button>').join('')+'</div></section><div class="col"><section class="panel orghead"><div><h2>'+esc(company||'企业动态')+'</h2><p>'+esc(org?.[3]||'依据企业名称与中英文别名匹配，关联结果待复核。')+'</p></div><div class="actions">'+(org?.[2]?external('https://www.'+org[2]+'/','官网'):'')+(company?btn('follow',follow.has(company)?'已关注':'关注企业',follow.has(company)?'check':'plus',company,'outline'):'')+'</div></section><section class="panel">'+(list.length?paged(list):empty('本期资料暂无匹配','当前未收录相关线索，不能据此判断企业没有新动态。'))+'</section></div></div>';
+}
+const report={period:'7',end:state.updatedAt.slice(0,10),topic:'',org:'',basis:'added',keyword:'',group:'',original:false};
+function reportData(){
+ const a=report,full=a.period==='all',isOld=a.period==='old',start=full?'':day(1-Number(isOld?1:a.period),a.end);
+ if(isOld){
+  const b=state.reports[0];
+  return {title:b.title,period:b.window,items:state.orig.map(prep),intro:[b.status,b.overview,...b.trends,b.scope,b.unavailable],old:true};
+ }
+ const items=(a.group==='cross'?crossRecords:a.group==='star'?allRecords:records).filter(r=>{
+  const dt=a.basis==='added'?recent(r):dayOf(r);
+  return (full||dt&&dt>=start&&dt<=a.end)&&(!a.topic||r.fields.includes(a.topic))&&(!a.org||r.firms.includes(a.org))&&(!a.keyword||normalize(a.keyword).split(' ').every(x=>r.search.includes(x)))&&(!a.group||a.group==='cross'||(a.group==='star'?stars.has(r.id):a.group==='ai'?r.analysis:!/线索|待复核/.test(r.grade)));
+ });
+ const title=[a.group==='cross'?'跨行业技术迁移':'',a.org,a.topic,a.keyword].filter(Boolean).join(' · ')||'船舶涂装';
+ const period=full?'全部资料':start+' 至 '+a.end+' · 按'+(a.basis==='added'?'最近入库或修订':'资料所列日期')+'统计';
+ const lead=items.filter(r=>/待复核|线索/.test(r.grade)).length;
+ const dist=topics.map(t=>[t,items.filter(r=>r.fields.includes(t)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const found=state.runs.find(run=>full||run.time.slice(0,10)>=start&&run.time.slice(0,10)<=a.end),[ok,bad,off]=stats(found);
+ const intro=['共 '+items.length+' 条，其中 '+lead+' 条为题录或待复核线索，'+items.filter(x=>x.analysis).length+' 条附 AI 研读。统计不代表行业新增总数。',dist.length?'主要领域（可交叉）　'+dist.slice(0,4).map(([t,n])=>t+' '+n+' 条').join('　'):'本范围暂无匹配，不能据此推断行业没有进展。',found?'所选期间最近检索 '+short(found.time)+'，完成 '+ok+' 项，失败 '+bad+' 项，未启用 '+off+' 项。'+(bad+off?'未覆盖 '+found.sources.filter(x=>x.status!=='ok').map(x=>x.name).join('、')+'。':''):'期间缺少检索记录，按当前资料回溯。'];
+ items.sort(a.group==='cross'?crossRank:(a,b)=>Number(!!b.analysis)-Number(!!a.analysis)||dayOf(b).localeCompare(dayOf(a)));
+ if(items.some(r=>r.stream==='cross'))intro.push('跨行业资料用于筛选可迁移的工艺。题名匹配不能证明实船应用，未查到船用案例也不能认定行业首创。');
+ const reviewed=items.filter(r=>r.analysis&&r.grade!=='题录线索'&&r.grade!=='待复核').sort((a,b)=>dayOf(b).localeCompare(dayOf(a))).slice(0,3);
+ if(reviewed.length)intro.push(...reviewed.map(r=>'重点　'+r.title+'。'+r.analysis[1]));
+ if(a.group)intro.push('筛选范围　'+({cross:'跨行业候选',star:'仅收藏',ai:'有 AI 研读',checked:'已读来源页或厂商披露'})[a.group]);
+ return {title:title+' · '+({'1':'技术日报','7':'技术周报','30':'技术月报','all':'专题报告'}[a.period]),period,items, intro};
+}
+function reportRows(d){
+ const rows=[['title',d.title],['meta',d.period],['h','本期概览'],...d.intro.map(s=>['p',s])];
+ d.items.forEach((r,i)=>{
+  rows.push(['h',(i+1)+'．'+r.title],['meta',[r.stream==='cross'?'跨行业 · '+r.sector:'',r.source||r.type,r.date,r.grade||r.verification,r.stage,r.addedAt&&'收录 '+r.addedAt].filter(Boolean).join('  /  ')],['p',r.summary]);
+  if(r.userNote)rows.push(['p','用户复核　'+r.userNote]);
+  if(r.evidence)rows.push(['p','证据　'+r.evidence]);
+  if(r.analysis)rows.push(['p','AI 研读（需复核）　'+r.analysis[1]],['p','建议　'+r.analysis[2]]);
+  if(r.limitation)rows.push(['p','局限　'+r.limitation]);
+  if(r.related&&validURL(r.related))rows.push(['p','相关船用研究（2007 年）'],['url',r.related]);
+  rows.push(['meta',[r.originalTitle,r.authors,r.doi||r.patent||r.documentNumber].filter(Boolean).join(' · ')],['url',r.url]);
+ });return rows;
+}
+function tabular(rows){
+ return [['标题','来源日期','首次在线','入库日期','最近修订','来源','证据','成熟阶段','企业','领域','资料类型','原题','机构','作者','编号','摘要','证据说明','局限','AI 研读（需复核）','AI 建议','原始链接','地区','标签','应用场景','相关性','用户复核依据'],...rows.map(r=>[r.title,r.date,r.firstOnline,r.addedAt,r.revisedAt,r.source,r.grade||r.verification,r.stage,r.firms.join('、'),r.fields.join('、'),r.type,r.originalTitle,r.institution,r.authors,r.doi||r.patent||r.documentNumber,r.summary,r.evidence,r.limitation,r.analysis?.[1],r.analysis?.[2],r.url,r.region,r.tags.join('、'),[r.sector,r.maturity].filter(Boolean).join(' · '),r.relevance,r.userNote])];
+}
+function reports(){
+ const a=report;
+ return heading('报告中心','按所选日期自动汇总每日、近 7 天或近 30 天的资料，也可按技术方向和企业生成专题。')+
+ '<section class="panel tools"><div class="filters">'+[['1','日报'],['7','周报'],['30','月报'],['all','专题'],['old','原版首期']].map(([k,s])=>btn('period',s,'',k,a.period===k?'on':'')).join('')+'</div>'+
+ (a.period==='old'?'':'<div class="selectors">'+(a.period==='all'?'':'<input aria-label="报告截止日" id="r-end" type="date" max="'+day()+'" value="'+a.end+'">'+option('r-basis',[['added','按入库 / 修订'],['source','按来源日期']],a.basis))+choices('r-topic','全部领域',topics,a.topic)+choices('r-org','所有企业',firms(),a.org)+option('r-group',[['','船舶资料'],['cross','跨行业候选'],['star','仅收藏'],['ai','有 AI 研读'],['checked','已读来源页']],a.group)+'<input id="r-keyword" aria-label="报告关键词" value="'+esc(a.keyword)+'" placeholder="输入专题关键词"></div>')+
+ '</section><section class="panel"><div class="section exportbar"><h2>报告预览</h2><div class="actions">'+[['docx','Word'],['xlsx','Excel'],['pdf','打印 / PDF'],['md','Markdown'],['copy','复制']].map(([k,n])=>btn('report',n,k==='copy'?'copy':'download',k,'outline')).join('')+'</div></div><div id="preview"></div></section>';
+}
+function preview(){
+ const d=reportData();
+ $('preview').innerHTML='<div class="intro"><h2>'+esc(d.title)+'</h2><p>'+esc(d.period)+'</p>'+d.intro.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>'+d.items.map((r,i)=>'<div class="excerpt"><button class="title" data-a="'+(d.old?'original':'detail')+'" data-v="'+esc(r.id)+'">'+(i+1)+'. '+esc(r.title)+'</button><p class="muted">'+esc([r.stream==='cross'?'跨行业 · '+r.sector:'',r.source||r.type,r.date,r.grade||r.verification].join(' · '))+'</p><p>'+esc(r.summary)+'</p>'+(r.userNote?'<p>用户复核　'+esc(r.userNote)+'</p>':'')+(r.evidence?'<p>'+esc(r.evidence)+'</p>':'')+(r.analysis?'<p class="value">AI 研读　'+esc(r.analysis[1])+'<br>建议　'+esc(r.analysis[2])+'</p>':'')+'<p>'+esc(r.limitation)+'</p>'+external(r.url,'查阅来源')+'</div>').join('');
+}
+function sources(){
+ const run=state.runs[0],rt=state.runtime||{},[ok,bad,off]=stats(run);
+ const list=run.sources.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+chip(s.status==='ok'?'成功':s.status==='off'?'未启用':'失败',s.status==='ok'?'mint':'amber')+'</td><td>'+s.checked+'</td><td>'+s.matched+'</td><td>'+s.added+'</td><td>'+esc(s.error||'—')+'</td></tr>').join('');
+ return heading('更新设置与来源','查询范围有限。更新失败时保留原有资料，未命中不等于没有行业进展。',btn('help','使用帮助','info','','outline'))+
+ statusPanel()+'<section class="panel pad sources-tools"><h2>备份与分享</h2><p>本机的收藏和复核笔记不会上传至云端。换设备前请先备份。分享网页会包含补录资料与复核笔记，请确认后再转发。</p><div class="actions">'+btn('backup','下载备份','download','','outline')+btn('import','导入备份','up','','outline')+btn('snapshot','导出分享网页','file','','outline')+'<input id="restore" hidden type="file" accept=".json"></div></section>'+
+ '<section class="panel">'+section(run.trigger==='seed'?'随版检索记录':run.trigger==='sample'?'样版试检记录':'最近一次检索',chip(short(run.time)))+'<div class="pad info">成功 '+ok+' 项　失败 '+bad+' 项　未启用 '+off+' 项　去重后新增 '+run.ids.length+' 条'+(run.cross!=null?'（船舶 '+(run.ids.length-run.cross)+' 条，跨行业 '+run.cross+' 条）':'')+'。自动命中先列为线索，手工补录及随版研读单独统计。</div><div class="scroll"><table><thead><tr><th>来源 / 通道</th><th>状态</th><th>检查</th><th>匹配</th><th>新增</th><th>说明</th></tr></thead><tbody>'+list+'</tbody></table></div></section>'+
+ '<section class="panel pad"><h2>检索历史</h2>'+state.runs.slice(0,15).map(x=>'<details><summary>'+esc(short(x.time))+' · '+({cloud:'云端',sample:'试检',seed:'随版',automatic:'自动',manual:'手动',retry:'重试'}[x.trigger]||'历史')+(x.resumed?'续查':'')+'　新增 '+x.ids.length+' 条 · 失败 '+stats(x)[1]+' 项</summary><p>'+esc(x.sources.map(k=>k.name+' '+(k.status==='ok'?'完成':k.error)).join(' / '))+'</p>'+x.ids.map(get).filter(Boolean).map(r=>btn('detail',r.title,'',r.id,'link wrap')).join('')+'</details>').join('')+'</section>'+
+ '<section class="panel pad"><h2>补充检索入口</h2><p>专利新闻只作线索，专利范围、权利要求和当前有效性需到官方数据库复核。</p><div class="actions">'+external('https://patents.google.com/?q=marine+antifouling+coating&sort=new','Google Patents')+external('https://patentscope.wipo.int/','WIPO')+external('https://www.cnipa.gov.cn/','国家知识产权局')+external('https://iacs.org.uk/','IACS')+external('https://www.imo.org/en/mediacentre/meetingsummaries/pages/default.aspx','IMO')+'</div></section>';
+}
+function render(){
+ if($('dlg').open)$('dlg').close();
+ shell();
+ $('main').innerHTML=(memory?'<p class="notice">浏览器存储不可用，请及时导出备份。</p>':'')+({home,library,saved:library,firms:companies,reports,sources}[current])();
+ results();if(current==='reports')preview();
+}
+function go(k,push=true){
+ if(k==='reports'&&current!=='reports'&&report.period!=='old'&&report.end>day())report.end=day();
+ if(!Object.hasOwn(pages,k))k='home';
+ if(push&&location.hash!=='#'+k){try{history.pushState(null,'','#'+k)}catch{}}
+ current=k;pageNo=1;render();window.scrollTo(0,0);
+}
+function dialog(title,html,actions=''){
+ const d=$('dlg');
+ if(d.contains($('flash')))document.body.append($('flash'));
+ d.innerHTML='<div class="dt"><h2 id="dtitle">'+esc(title)+'</h2>'+bare('close','关闭','close')+'</div><div class="db">'+html+'</div>'+(actions?'<div class="df">'+actions+'</div>':'');
+ if(!d.open)d.showModal();
+ d.scrollTop=0;
+}
+let old=false;
+function detail(id,archive=false){
+ const r=archive?state.orig.find(x=>x.id===id):get(id);if(!r)return;
+ chosen=id;old=archive;
+ const facts=[['来源',r.source||r.type],['作者 / 机构',unique([r.authors,r.institution]).join(' · ')],['来源日期',r.date],['首次在线',r.firstOnline||'待核'],['入库',r.addedAt],['地区',r.region],['编号',r.doi||r.documentNumber||r.patent],['核对状态',r.verification],['企业',r.firms?.join('、')]].filter(a=>a[1]);
+ const sections=[['复核记录',r.userNote],['内容摘要',r.summary],['关键技术与数据',r.evidence],['成熟度与应用',r.maturity],['船舶涂装相关性',r.relevance],['限制与待核项',r.limitation]];
+ const opinion=r.analysis?'<section class="analysis"><h3>'+ic('spark')+esc(r.analyst||'AI 研读')+'</h3>'+r.analysis.map((n,i)=>'<h4>'+['实际问题','技术价值与边界','建议下一步'][i]+'</h4><p>'+esc(n)+'</p>').join('')+'<small>以上为分析建议，原始证据请见下方。用于选型前需要专业复核。</small></section>':'';
+ dialog(archive?'首期存档':'资料详情',(r.stream==='cross'?'<div class="crossNote detailOrigin"><b>跨行业 · '+esc(r.sector)+'</b>　仅供评估迁移可行性。'+(r.related?external(r.related,'查看 2007 年船用漆膜研究'):'')+'</div>':'')+'<div class="marks">'+[r.grade,r.stage,...(r.fields||[])].filter(Boolean).map(t=>chip(t)).join('')+'</div><h2 class="dtit">'+esc(r.title)+'</h2>'+(r.originalTitle!==r.title?'<p>'+esc(r.originalTitle)+'</p>':'')+'<dl>'+facts.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+opinion+sections.filter(x=>x[1]).map(([k,v])=>'<h3>'+k+'</h3><p>'+esc(v)+'</p>').join('')+'<div class="marks">'+r.tags.map(n=>chip(n)).join('')+'</div>'+(archive?'':'<div class="actions">'+btn('review','复核与分级','check',id,'outline')+btn('prompt','复制研读提问','spark',id,'outline')+'</div>')+(!r.analysis&&!archive?'<div class="analysis"><h3>研读准备</h3><p>先确认来源全文、性能比较基线、测试环境和实船应用。只有题名时不能认定性能提升。</p>'+(local&&state.runtime?.ai&&state.records.some(x=>x.id===r.id)&&!r.id.startsWith('manual-')?btn('ai','生成 AI 研读','spark',r.id,'outline'):'<small>可复制研读提问，配合原文进一步分析。</small>')+'</div>':''),
+ (archive?'':btn('save',stars.has(id)?'已收藏':'收藏','star',id,stars.has(id)?'marked outline':'outline'))+btn('cite','复制引用','copy',id,'outline')+external(r.url,'原始来源','btn primary'));
+}
+function help(){
+ dialog('使用帮助','<h3>自动更新</h3><p>云端版由 GitHub Actions 定时检索。手机打开时先显示已保存的资料，再轻量核对版本。上次核对未满 20 分钟时复用缓存，点击同步资料可立即核对。更新设置中可查看各组状态。离线快照不能自动同步。</p><h3>跨行业技术</h3><p>总览中选择“跨行业”，可查看工艺迁移评估。首页搜索会同时查两个资料库，资料库中可单独筛选。冲砂、喷砂均可检索。报告中心可选择跨行业候选。</p><h3>证据与成熟度</h3><p>新检索结果只做题名匹配。摘要已核、原文已核表示阅读到的范围。随版 AI 研读是分析建议。题名匹配与未发现船用先例均不能证明技术首创。</p><h3>隐私和备份</h3><p>个人收藏、补录、关注和笔记仅保存在本浏览器。分享网页会包含补录资料和复核笔记，不含收藏和关注。只在确认可分享后转发。</p>',btn('nav','更新设置','feeds','sources','primary'));
+}
+function review(id){
+ const r=get(id);
+ const list=(name,vals,v)=>'<select name="'+name+'">'+unique([v,...vals]).map(n=>'<option>'+esc(n)+'</option>').join('')+'</select>';
+ dialog('复核与分级','<form id="reviewForm"><h3>'+esc(r.title)+'</h3><p>请依据原始资料填写。复核结果保存在当前浏览器，会随备份与分享网页导出。</p><div class="pair"><label>证据等级'+list('grade',['待复核','题录线索','厂商披露','报道已核','摘要已核','原文已核','现场记录已核'],r.grade)+'</label><label>成熟度'+list('stage',['待评估','理论研究','实验室','样机试验','实船试验','产品发布','交付应用','规模应用','政策跟踪'],r.stage)+'</label></div><label>主要领域'+list('field',topics,r.fields[0])+'</label><label>复核依据和局限<textarea required rows="4" maxlength="1200" placeholder="填写原文位置、对照条件或待核实项" name="note">'+esc(r.userNote||'')+'</textarea></label><button class="btn primary wide">保存复核</button></form>');
+}
+function manual(){
+ dialog('收录资料','<form id="entry"><label>中文标题<input required name="title" maxlength="200"></label><label>原始链接（HTTPS）<input type="url" name="url" required pattern="https://.+" placeholder="https://"></label><div class="pair"><label>来源名称<input required name="source" maxlength="80"></label><label>来源日期<input name="date" type="date" max="'+day()+'"></label><label>技术领域<select name="topic">'+topics.map(t=>'<option>'+t+'</option>').join('')+'</select></label><label>资料类型<select name="type">'+['期刊论文','专利','船厂应用','行业资讯','厂商资料','法规与指引','标准规范'].map(t=>'<option>'+t+'</option>').join('')+'</select></label><label>企业（可选）<input name="company" maxlength="64"></label><label>DOI / 专利号 / 文件号<input name="code" maxlength="130"></label></div><label>技术摘要<textarea required name="summary" rows="4" maxlength="2500"></textarea></label><p>补录仅存当前浏览器，统一标为待复核。导出分享网页会包含这些内容。</p><button class="btn primary wide">保存资料</button></form>');
+}
+function download(data,name,type='text/plain;charset=utf-8'){
+ const href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');
+ a.href=href;a.download=name.replace(/[\\/:*?"<>|]/g,'-');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),5000);toast('已准备下载 '+name);
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);toast('已复制')}catch{dialog('复制内容','<textarea id="copybox" rows="10" readonly>'+esc(text)+'</textarea>');$('copybox').select()}
+}
+function exportList(rows,kind,name='船舶涂装资料'){
+ if(!rows.length)return toast('没有匹配的记录');
+ const table=tabular(rows);
+ if(kind==='csv'){
+  const cell=v=>{let s=String(v||'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+  download('\ufeff'+table.map(r=>r.map(cell).join(',')).join('\r\n'),name+'.csv','text/csv;charset=utf-8');
+ }else download(office('xlsx',table),name+'.xlsx');
+}
+function exportReport(k){
+ const d=reportData(),rows=reportRows(d),name=d.title.slice(0,85)+'-'+(d.old?'2026-12-13':report.end);
+ if(k==='xlsx')return exportList(d.items,k,name);
+ if(k==='docx')return download(office('docx',rows),name+'.docx');
+ if(k==='pdf'){
+  const parts=[];
+  for(const [tag,v] of rows){
+    if(tag==='title'||tag==='h')parts.push('');
+    const t=tag==='title'?'h1':tag==='h'?'h2':'p';
+    const body=tag==='url'&&validURL(v)?external(v,'查看来源 · '+new URL(v).hostname):esc(v);
+    parts[parts.length-1]+='<'+t+' class="print-'+tag+'">'+body+'</'+t+'>';
+  }
+  $('printing').innerHTML='<div class="print-head">船舶涂装研报3.2　 /　MARINE COATINGS</div>'+parts.map(v=>'<section>'+v+'</section>').join('');window.print();return;
+ }
+ const text=rows.map(([tag,v])=>tag==='url'&&k==='md'&&validURL(v)?'[查看来源](<'+validURL(v)+'>)':(tag==='title'?'# ':tag==='h'?'## ':'')+v).join('\n\n');
+ if(k==='md')download(text,name+'.md','text/markdown');else copyText(text);
+}
+function snapshot(){
+ const out={...state,records:[...state.records,...custom.filter(x=>!state.records.some(r=>r.id===x.id))].map(r=>({...r,...reviews[r.id]}))};delete out.runtime;delete out.lastLocal;delete out.auto;out.snapshot=true;out.revision='share-'+Date.now();
+ const dom=document.documentElement.cloneNode(true);
+ for(const e of dom.querySelectorAll('link[rel="manifest"],link[rel="apple-touch-icon"],script[data-pwa]'))e.remove();
+ for(const id of ['side','top','main','mobile','dlg','printing','flash']){const node=dom.querySelector('#'+id);if(node)node.innerHTML=''}
+ dom.querySelector('#data').textContent=JSON.stringify(out).replaceAll('<','\\u003c');
+ const js=dom.querySelector('script:last-of-type');js.textContent=js.textContent.replace("const token='"+token+"';","const token='';");
+ const result='<!doctype html>'+dom.outerHTML;
+ if(token&&result.includes(token))throw Error('快照生成失败');
+ download(result,'船舶涂装研报3.2-'+day()+'.html','text/html;charset=utf-8');
+}
+function keyOf(r){
+ const url=r.url.toLowerCase().replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,'');
+ return [url,r.doi&&'doi:'+r.doi.toLowerCase().replace(/^https?:\/\/doi.org\//,''),r.patent&&'p:'+r.patent.toLowerCase(),r.originalTitle?.length>22&&'t:'+r.originalTitle.toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g,'')].filter(k=>k&&k!=='t:');
+}
+function accept(set,r){
+ if(!validURL(r.url)||!r.title)return false;
+ const keys=keyOf(r);if(keys.some(k=>set.has(k)))return false;
+ keys.forEach(k=>set.add(k));return true;
+}
+// 资料先显示。手机只向同一路径取清单和变化的资料块。
+const onlineEdition=/^https?:$/.test(location.protocol)&&!initial.snapshot;
+const personalBase=state;
+let autoCheck=read('auto32',read('auto31',true))!==false;
+let pendingRender=false,device=null,catalog=null,lastAttempt=0,lastError='',savingError=false;
+let loaded32=false;
+let localReady=Promise.resolve(),db;
+const dbName='coating32-'+location.pathname.replace(/index[.]html$/,'')+'-'+initial.revision;
+function lastBatch(){
+ return (catalog?.head.lastBatch||state.runs[0]);
+}
+function batchButton(){
+ const batch=lastBatch();
+ if(!((isSample||device)&&batch?.ids?.length))return '';
+ const name=isSample?'试读候选':batch.time===device.time?'最近收录':batch.time.slice(5,10)+' 收录';
+ return '<button class="new32" data-a="newest"><b>'+esc(name)+'</b>　船舶 '+(batch.ids.length-batch.cross)+' 条 · 跨行业 '+batch.cross+' 条<span>查看 '+ic('next',15)+'</span></button>';
+}
+const overdue=()=>device && Date.now()-Date.parse(device.time)>36*3600000;
+const isSample=!!initial.demo;
+const labelTime=t=>short(t).slice(5);
+function updateSummary(){
+ if(!onlineEdition)return isSample?'试读 · ' +state.runs[0].ids.length+' 条候选，含 '+state.runs[0].cross+' 条跨行业':'离线快照 · '+state.records.length+' 条资料';
+ if(navigator.onLine===false)return '当前离线 · 显示本机资料';
+ if(lastError)return '同步未完成 · 保留上次资料';
+ if(!device)return busy?'正在核对云端版本':autoCheck?'尚未连接云端':'已暂停本机同步';
+ if(overdue())return '云端超过 36 小时未检查';
+ if(device.status==='failed')return labelTime(device.time)+' 云端采集失败';
+ return labelTime(device.time)+(device.failed.length?' · '+device.failed.length+' 组未完成':' · 采集完成')+' · 新增 '+device.added+' 条';
+}
+function watchWarning(){
+ return onlineEdition&&(lastError||navigator.onLine===false||overdue()||device?.failed.length);
+}
+function updateStrip(){
+ return '<button class="watchline'+(watchWarning()?' alert':'')+'" data-a="nav" data-v="sources" aria-label="查看云端更新与来源"><span id="watchText" role="status">'+esc(updateSummary())+'</span><span>'+(onlineEdition?'更新详情':'查看说明')+ic('next',14)+'</span></button>';
+}
+function statusPanel(){
+ const r=state.runs[0],fresh=r.trigger==='cloud'||r.trigger==='sample';
+ const batch=lastBatch();
+ const newer=fresh&&batch?.ids?.length?btn('newest','查看最近入库的 '+batch.ids.length+' 条候选','book','','outline'):'';
+ const counts=fresh?'<p>船舶 '+(r.ids.length-r.cross)+' 条　跨行业 '+r.cross+' 条　'+stats(r)[0]+'/'+r.sources.length+' 组成功</p>':'';
+ const actions='<div class="actions">'+newer+'</div>';
+ if(!onlineEdition)return '<section class="panel pad"><h2>'+(isSample?'扩展检索试读':'离线分享快照')+'</h2><p>'+(isSample?'按 2026 年 12 月 15 日截止的题录与公开目录试检。新增指相对于 3.1 的候选资料，不等于当天发表。OpenAlex 本次限流。':'本文件只显示导出时的内容。')+' 此文件不会发起云端同步。</p>'+counts+actions+'</section>';
+ return '<section class="panel pad"><div class="autoLine"><h2>云端每天采集两次</h2>'+btn('auto31',autoCheck?'暂停本机同步':'启用本机同步',autoCheck?'time':'check','','outline')+'</div>'+
+ '<p id="statusNow">'+esc(updateSummary())+'</p>'+counts+
+ (device?'<p>本机上次核对版本　'+esc(short(device.checked))+'</p><p>云端最近全部成功　'+esc(short(device.full)||'暂无记录')+'</p>':'')+
+ (lastError?'<p class="warnline">'+esc(lastError)+'。可稍后点右上角重试。</p>':'')+
+ (savingError?'<p class="warnline">本浏览器未能保存云端缓存，本次仍可阅读。</p>':'')+
+ (overdue()?'<p class="warnline">请管理员查看仓库 Actions 中的最近运行、权限及停用状态。</p>':'')+
+ (device?.failed.length?'<p class="warnline">未完成　'+esc(device.failed.join('、'))+'。云端下一轮会重试。</p>':'')+
+ actions+'<details><summary>同步时间与手机流量</summary><p>计划在北京时间 06:17、16:37 由 GitHub Actions 检索。排队可能延迟。即使无人打开网页，也可按计划运行。右上角只同步已发布的资料，不会启动新一轮采集。手机优先显示本机资料，版本变化时再获取变动的资料块。</p><p>暂停本机同步不影响云端任务。个人收藏、补录、复核记录仅保存在当前浏览器，换设备前请下载备份。</p></details>'+
+ '<details><summary>覆盖范围与限制</summary><p>9 组海事学术、9 组跨行业、12 组期刊目录、机构与新闻订阅。海事学术按近 30 或 60 天，跨行业按近两年，新闻按近 90 天，机构网页查看最新可见目录。英文题名和中英文新闻均可能漏检，转载也可能重复。专利新闻不等同于专利数据库。自动线索均需复核。</p></details></section>';
+}
+function refreshStatus(){
+ shell();
+ for(const id of ['watchText','statusNow'])if($(id))$(id).textContent=updateSummary();
+ document.querySelector('.watchline')?.classList.toggle('alert',!!watchWarning());
+}
+function applyView(){
+ if($('dlg').open||document.activeElement?.matches('input,textarea,select')||$('quick')?.value||document.querySelector('main details[open]')){
+  pendingRender=true;refreshStatus();return;
+ }
+ pendingRender=false;
+ const y=window.scrollY;render();window.scrollTo(0,y);
+}
+function finishedEditing(){
+ if(!pendingRender||busy||$('dlg').open||document.activeElement?.matches('input,textarea,select'))return;
+ applyView();
+}
+function storage(){
+ if(!db)db=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(dbName,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('library');
+  req.onerror=req.onblocked=()=>reject(new Error('存储不可用'));
+  req.onsuccess=()=>resolve(req.result);
+ });
+ return db;
+}
+async function localCatalog(value){
+ const database=await storage();
+ return new Promise((resolve,reject)=>{
+  const tx=database.transaction('library',value?'readwrite':'readonly');
+  const table=tx.objectStore('library');
+  const lookup=table.get('latest');
+  if(value)lookup.onsuccess=()=>{
+   if(!lookup.result||lookup.result.head.run.time<=value.head.run.time)table.put(value,'latest');
+  };
+  tx.oncomplete=()=>resolve(lookup.result);
+  tx.onerror=tx.onabort=()=>reject(new Error('存储失败'));
+ });
+}
+function checkManifest(m){
+ if(!m||m.version!==1||m.seed!==initial.revision||!Array.isArray(m.parts)||
+   !m.parts.every(pair=>Array.isArray(pair)&&/^[0-9a-f]{64}$/.test(pair[0])&&Number.isInteger(pair[1])&&pair[1]>0&&pair[1]<=64)||
+   (m.lastBatch&&(!Array.isArray(m.lastBatch.ids)||typeof m.lastBatch.time!=='string'||!Number.isInteger(m.lastBatch.cross)))||
+   m.count!==m.parts.reduce((n,p)=>n+p[1],0)||!Number.isFinite(Date.parse(m.updatedAt))||
+   !Number.isFinite(Date.parse(m.run?.time))||!Array.isArray(m.run?.sources)||!Array.isArray(m.run.ids)||
+   !['ok','partial','failed'].includes(m.run.status)||!m.run.sources.length)throw Error('云端清单不完整');
+}
+function activateCatalog(doc){
+ const {head:m,blocks,checked,history}=doc;
+ checkManifest(m);
+ if(catalog && m.run.time<catalog.head.run.time)throw Error('云端版本较旧');
+ const known=new Set(initial.records.flatMap(keyOf)),ids=new Set(initial.records.map(r=>r.id));
+ const rows=[...initial.records];
+ for(const [key,count] of m.parts){
+   const block=blocks[key];
+   if(!Array.isArray(block)||block.length!==count)throw Error('资料数量不符');
+   for(const item of block){
+    if(!item||typeof item.id!=='string'||!item.id||ids.has(item.id)||!validURL(item.url)||!item.title||!Array.isArray(item.tags)||
+      !/^\d{4}-\d\d-\d\d$/.test(item.addedAt)||!['cross','ship'].includes(item.stream))throw Error('资料校验失败');
+    ids.add(item.id);keyOf(item).forEach(k=>known.add(k));rows.push(item);
+   }
+ }
+ // 保留原 3.1 设备自身已收录资料。重复来源优先使用公开库。
+ for(const item of personalBase.records)if(!ids.has(item.id)&&(stars.has(item.id)||Object.hasOwn(reviews,item.id)||accept(known,item))){
+  ids.add(item.id);rows.push(item);
+ }
+ const changed=!catalog||catalog.head.run.time!==m.run.time;
+ const failed=m.run.sources.filter(s=>s.status==='failed').map(s=>s.name);
+ device={checked,failed,time:m.run.time,full:m.lastComplete,added:m.run.ids.length,status:m.run.status};
+ if(changed){
+  if(report.end===state.updatedAt.slice(0,10))report.end=m.updatedAt.slice(0,10);
+  state={...initial,records:rows,runs:[...history,...personalBase.runs].slice(0,50),updatedAt:m.updatedAt};
+  hydrate();
+ }
+ catalog=doc;
+ return changed;
+}
+async function fetchBytes(path){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12500);
+ try{
+  const resp=await fetch('./data/'+path,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal:controller.signal});
+  if(!resp.ok)throw Error('HTTP '+resp.status);
+  return await resp.arrayBuffer();
+ }finally{clearTimeout(timer)}
+}
+function bjNow(){return new Date(Date.now()+28800000).toISOString().slice(0,19)+'+08:00'}
+async function sync(trigger='manual'){
+ if(!onlineEdition){go('sources');return}
+ if(busy)return;
+ busy=true;lastAttempt=Date.now();lastError='';refreshStatus();
+ const manual=trigger==='manual';
+ let changed=false;
+ try{
+  await localReady;
+  if(navigator.onLine===false)throw Error('离线');
+  const decode=b=>JSON.parse(new TextDecoder().decode(b));
+  const m=decode(await fetchBytes('latest.json?v='+(manual?Date.now():Math.floor(Date.now()/300000))));
+  checkManifest(m);
+  if(device&&(m.run.time<device.time||m.count<catalog.head.count))throw Error('云端版本较旧');
+  const blocks={};
+  let cursor=0;
+  const worker=async()=>{
+   while(cursor<m.parts.length){
+    const [id]=m.parts[cursor++];
+    if(catalog?.blocks[id]){blocks[id]=catalog.blocks[id];continue}
+    const bytes=await fetchBytes(id+'.json');
+    const sha=await crypto.subtle.digest('SHA-256',bytes);
+    const hex=Array.from(new Uint8Array(sha),v=>v.toString(16).padStart(2,'0')).join('');
+    if(hex!==id)throw Error('内容校验失败');
+    blocks[id]=decode(bytes);
+   }
+  };
+  await Promise.all([worker(),worker(),worker()]);
+  const history=[m.run,...(catalog?.history||[]).filter(r=>r.time!==m.run.time)].slice(0,14);
+  const doc={head:m,blocks,checked:bjNow(),history};
+  changed=activateCatalog(doc);
+  try{await localCatalog(doc);savingError=false}catch{savingError=true}
+  if(manual)toast(m.run.status==='failed'?'云端采集失败，已保留历史资料':changed?'已同步云端版本':'已是当前发布版本');
+ }catch(e){
+  lastError=e.name==='AbortError'?'连接超时':/^(HTTP |离线|资料|云端|内容)/.test(e.message)?e.message:'网络受限或数据异常';
+  if(manual)toast(lastError+'，原资料保留');
+ }finally{
+  busy=false;if(changed||current==='sources')applyView();else refreshStatus();
+ }
+}
+function autoTick(){
+ if(!loaded32||!onlineEdition||!autoCheck||busy||document.hidden||navigator.onLine===false)return;
+ const elapsed=Date.now()-lastAttempt;
+ if(elapsed<(lastError?180000:1200000))return;
+ sync('auto');
+}
+function startChecks(){
+ if(!onlineEdition)return;
+ localReady=localCatalog().then(doc=>{
+  if(doc){activateCatalog(doc);lastAttempt=Math.max(lastAttempt,Math.min(Date.now(),Date.parse(doc.checked)||0));applyView()}
+ }).catch(()=>{savingError=true});
+ localReady.then(()=>{loaded32=true;autoTick()});
+ const back=()=>{if(!document.hidden)autoTick()};
+ document.addEventListener('visibilitychange',back);
+ window.addEventListener('pageshow',back);
+ window.addEventListener('online',()=>{lastAttempt=0;refreshStatus();back()});
+ window.addEventListener('offline',refreshStatus);
+ document.addEventListener('focusout',()=>setTimeout(finishedEditing,80));
+ document.addEventListener('toggle',e=>{if(!e.target.open)finishedEditing()},true);
+ $('dlg').addEventListener('close',()=>setTimeout(finishedEditing,90));
+ setInterval(autoTick,60000);
+}
+
+function backup(){
+ download(JSON.stringify({version:2,reviews,stars:[...stars],follow:[...follow],extras,records:[...state.records,...custom]}),'涂装备份-'+day()+'.json','application/json');
+}
+async function restore(file){
+ if(!file)return;
+ if(file.size>20e6)throw Error('备份过大');
+ const d=JSON.parse(await file.text()),seen=new Set(allRecords.flatMap(keyOf)),ids=new Set(allRecords.map(r=>r.id));
+ if(d.version!==2||![d.stars,d.follow,d.extras,d.records].every(Array.isArray))throw Error('文件格式无效');
+ const add=[];
+ for(const r of d.records){
+  if(!r||['__proto__','constructor','prototype'].includes(r.id)||typeof r.id!=='string'||!r.id||!/^\d{4}-\d{2}-\d{2}$/.test(r.addedAt)||!Array.isArray(r.tags)||!['title','url','date','source','type','stage','grade'].every(k=>typeof r[k]==='string')||!validURL(r.url))throw Error('备份缺少有效的资料字段');
+  if(Object.entries(r).some(([k,v])=>['analysis','fields','tags'].includes(k)?!Array.isArray(v)||v.some(x=>typeof x!=='string'):typeof v!=='string'))throw Error('资料字段格式不符');
+  if(!ids.has(r.id)&&accept(seen,r)){add.push(r);ids.add(r.id)}
+ }
+ if(![...d.stars,...d.follow,...d.extras].every(x=>typeof x==='string'))throw Error('收藏格式出错');
+ if(!confirm('将合并 '+add.length+' 条资料和收藏，不覆盖已有资料。仅导入自己信任的备份。'))return;
+ for(const [id,r] of Object.entries(d.reviews||{})){
+  if(!ids.has(id)||Object.hasOwn(reviews,id)||!r||!['grade','stage','userNote','verification','revisedAt'].every(k=>typeof r[k]==='string')||!Array.isArray(r.fields)||!r.fields.every(k=>topics.includes(k)))continue;
+  const {grade,stage,userNote,verification,revisedAt,fields}=r;
+  reviews[id]={grade,stage,userNote,verification,revisedAt,fields};
+ }
+ keep('reviews',reviews);custom.push(...add);d.stars.forEach(x=>stars.add(x));d.follow.forEach(x=>follow.add(x));extras=unique(extras.concat(d.extras));
+ keep('mine',custom);keep('stars',[...stars]);keep('follow',[...follow]);keep('companies',extras);hydrate();render();toast('已合并 '+add.length+' 条资料');
+}
+function failure(e){toast(e.message||'未能完成操作，请检查输入')}
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='orgForm'){
+  const name=$('orgName').value.trim();if(!name)return;
+  if(!firms().includes(name)){extras.push(name);keep('companies',extras)}
+  follow.add(name);keep('follow',[...follow]);company=name;hydrate();go('firms');return;
+ }
+ if(e.target.id==='reviewForm'){
+  const f=Object.fromEntries(new FormData(e.target)),r=get(chosen);
+  if(!f.note.trim())return toast('请填写复核依据');
+  reviews[chosen]={grade:f.grade,stage:f.stage,fields:unique([f.field,...r.fields]),userNote:f.note.trim(),verification:'用户复核 · '+day(),revisedAt:day()};
+  keep('reviews',reviews);hydrate();detail(chosen);$('dlg').addEventListener('close',()=>render(),{once:true});toast('已保存复核');return;
+ }
+ if(e.target.id!=='entry')return;
+ const x=Object.fromEntries(new FormData(e.target));
+ for(const k in x)x[k]=x[k].trim();
+ if(!x.title||!x.source||!x.summary||!validURL(x.url))return toast('请填全资料并使用有效 HTTPS 链接');
+ const r={id:'manual-'+Date.now(),title:x.title,originalTitle:x.title,url:x.url,company:x.company,source:x.source,type:x.type,summary:x.summary,tags:[],date:x.date||'日期待核',addedAt:day(),fields:[x.topic],grade:'待复核',stage:'待评估',verification:'手动收录，来源待复核'};
+ r[x.type==='专利'?'patent':/^(https:\/\/doi.org\/)?10\./i.test(x.code)?'doi':'documentNumber']=x.code;
+ if(!accept(new Set(records.flatMap(keyOf)),r))return toast('已收录该来源或编号');
+ custom.push(r);keep('mine',custom);hydrate();filters=clear();go('library');detail(r.id);
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='query'){filters.q=e.target.value;pageNo=1;results()}
+ if(e.target.id==='r-keyword'){report.keyword=e.target.value;preview()}
+});
+document.addEventListener('change',e=>{
+ const {id,value,files}=e.target;
+ if(id.startsWith('f-')){filters[id.slice(2)]=value;pageNo=1;results()}
+ if(id.startsWith('r-')&&id!=='r-keyword'){if(id==='r-end'&&(!value||value>day())){e.target.value=report.end;return}report[id.slice(2)]=value;preview()}
+ if(id==='restore'){restore(files[0]).catch(failure);e.target.value=''}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('dlg').open){e.preventDefault();if(!$('quick')&&!$('query'))go('library');($('quick')||$('query'))?.focus()}
+ if(e.key==='Enter'&&e.target.id==='quick'){filters=clear();filters.q=e.target.value.trim();filters.scope='both';go('library')}
+});
+$('dlg').addEventListener('close',()=>{if($('dlg').contains($('flash')))document.body.append($('flash'))});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+async function action(el){
+ const {a,v}=el.dataset;
+ switch(a){
+ case 'quick':filters=clear();filters.q=$('quick').value.trim();filters.scope='both';go('library');break;
+ case 'auto31':autoCheck=!autoCheck;keep('auto32',autoCheck);lastAttempt=0;render();if(autoCheck)setTimeout(autoTick,100);break;
+ case 'newest':filters=clear();filters.scope='both';filters.period='newest';go('library');break;
+ case 'crossAll':filters=clear();filters.scope='cross';go('library');break;
+ case 'crossReport':Object.assign(report,{period:'all',group:'cross',topic:'',org:'',keyword:''});go('reports');break;
+ case 'nav':if(v==='firms'){company='';followOnly=false}if((v==='library'||v==='saved')&&v!==current)filters=clear();go(v);break;
+ case 'metric':
+   if(v==='firms'){company='';followOnly=true;go('firms');break}
+   filters=clear();filters.period=v==='day'?'day':v==='notes'?'AI':'';go('library');break;
+ case 'more':filters=clear();if(focusFeed==='cross')filters.scope='cross';filters.period=focusFeed==='following'?'following':focusFeed==='pick'?'AI':'';go('library');break;
+ case 'feed':focusFeed=v;render();break;
+ case 'topic':filters=clear();filters.topic=v;if(el.closest('.crosscard'))filters.scope='cross';go('library');break;
+ case 'topicHere':filters.topic=v;pageNo=1;render();break;
+ case 'page':pageNo=+v;render();($('count')||$('main')).scrollIntoView({block:'center'});break;
+ case 'reset':filters=clear();pageNo=1;render();break;
+ case 'save':{
+   stars.has(v)?stars.delete(v):stars.add(v);keep('stars',[...stars]);
+   const d=$('dlg'),was=d.open,scroll=d.scrollTop;
+   if(was){
+    el.classList.toggle('marked',stars.has(v));el.innerHTML=ic('star',17)+(stars.has(v)?'已收藏':'收藏');
+    d.scrollTop=scroll;d.addEventListener('close',()=>render(),{once:true});
+   }else render();
+   toast(stars.has(v)?'已加入收藏':'已取消收藏');break;
+ }
+ case 'detail':detail(v);break;
+ case 'original':detail(v,true);break;
+ case 'close':$('dlg').close();break;
+ case 'review':review(v);break;
+ case 'prompt':{
+  const r=get(v);
+  await copyText(['请按船舶涂装技术审阅标准，用简体中文核实以下公开资料。请把原始事实、技术判断和待验证事项分开，说明适用船体部位、工序、相对优势、试验条件与成熟度，建议下一步。不能访问原文时请明确说明，禁止猜测性能数字和法规状态。',r.originalTitle,r.url,r.summary,r.evidence,r.limitation].filter(Boolean).join('\n'));break}
+ case 'cite':{const r=old?state.orig.find(x=>x.id===v):get(v);await copyText([r.authors,r.originalTitle,r.date,r.doi||r.documentNumber||r.patent,r.url,r.verification].filter(Boolean).join('\n'));break}
+ case 'exportList':exportList(selectedRecords(),v);break;
+ case 'period':report.period=v;render();break;
+ case 'report':await exportReport(v);break;
+ case 'company':company=v;followOnly=false;go('firms');break;
+ case 'choose':company=v;pageNo=1;render();break;
+ case 'watchOnly':followOnly=!followOnly;company='';pageNo=1;render();break;
+ case 'follow':follow.has(v)?follow.delete(v):follow.add(v);keep('follow',[...follow]);if(followOnly&&!follow.has(v))company='';render();break;
+ case 'addOrg':dialog('添加关注企业','<form id="orgForm"><label>企业名或品牌（精确匹配关键词）<input id="orgName" required maxlength="60" placeholder="输入公司名称"></label><p>将在现有资料及后续新增中匹配，不会向外部服务发送企业名。</p><button class="btn primary wide">保存并关注</button></form>');break;
+ case 'sync':await sync();break;
+ case 'help':help();break;
+ case 'manual':manual();break;
+ case 'snapshot':if((!custom.length&&!Object.keys(reviews).length)||confirm('本网页会包含复核、补录或导入的资料，请检查保密要求后再转发。'))snapshot();break;
+ case 'backup':backup();break;
+ case 'import':$('restore').click();break;
+ }
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el)action(el).catch(failure)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+go(location.hash.slice(1)||'home',false);
+startChecks();
+</script>
+<script data-pwa>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker registration failed:', error));
+  });
+}
+</script>
+</body></html>
